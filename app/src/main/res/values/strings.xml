@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">Gimmer</string>
     <string name="workout">Antrenman</string>
     <string name="timer">Sayaç</string>
@@ -41,7 +41,7 @@
     <string name="reps">Tekrar</string>
     <string name="settings_description">Dili seç, verilerini yedekle ve dışa aktar.</string>
     <string name="data_export">Veri aktarımı</string>
-    <string name="data_export_description">Antrenman, beslenme ve ölçüm geçmişini dışa aktar. Gelişim fotoğrafları Drive yedeğine eklenir.</string>
+    <string name="data_export_description">Antrenman, beslenme ve ölçüm geçmişini JSON dosyası olarak dışa aktar veya bir dosyadan geri yükle. Gelişim fotoğrafları Drive yedeğine eklenir.</string>
     <string name="saving_file">Dosya kaydediliyor…</string>
     <string name="download_json">JSON dosyasını indir</string>
     <string name="show_json_preview">JSON önizlemesini göster</string>
@@ -51,14 +51,24 @@
     <string name="copy_clipboard">Panoya kopyala</string>
     <string name="json_preview">JSON önizlemesi</string>
     <string name="backup_filename">gimmer-yedek-%1$s.json</string>
+    <string name="routine_filename">gimmer-program-%1$s.json</string>
+    <string name="restore_json_file">JSON dosyasından geri yükle</string>
+    <string name="restore_json_file_description">Geri yükleme mevcut kayıtlarını silmez. Yalnızca dosyada olup uygulamada olmayan kayıtlar eklenir.</string>
+    <string name="restoring_file">Dosya geri yükleniyor…</string>
+    <string name="json_file_too_large">Dosya çok büyük.</string>
+    <string name="json_restore_failed">Dosya okunamadı veya geçerli bir Gimmer yedeği değil.</string>
+    <string name="save_routine_file">Programı dosyaya kaydet</string>
+    <string name="open_routine_file">Dosyadan aç</string>
+    <string name="routine_file_saved">Program dosyası kaydedildi.</string>
+    <string name="routine_file_unreadable">Dosya okunamadı.</string>
     <string name="routine">Antrenman programı</string>
-    <string name="routine_description">Programını JSON olarak kopyala veya düzenlediğin programı içe aktar.</string>
+    <string name="routine_description">Günleri ve hareketleri uygulamada düzenle. Programı JSON olarak kopyalayabilir, dosyaya kaydedebilir veya içe aktarabilirsin.</string>
     <string name="import_routine">Program JSON’u içe aktar</string>
     <string name="routine_copied">Program JSON’u panoya kopyalandı.</string>
     <string name="routine_copy_failed">Program panoya kopyalanamadı.</string>
     <string name="copy_routine">Program JSON’unu kopyala</string>
     <string name="routine_too_large">Program JSON’u çok büyük.</string>
-    <string name="paste_routine">Gimmer biçimindeki program JSON’unu yapıştır.</string>
+    <string name="paste_routine">Gimmer biçimindeki program JSON’unu yapıştır veya bir .json dosyası aç.</string>
     <string name="clipboard_empty">Panoda program metni bulunamadı.</string>
     <string name="paste_clipboard">Panodan yapıştır</string>
     <string name="routine_json">Program JSON’u</string>
@@ -329,5 +339,73 @@
     <string name="macro_summary">Protein %1$s g · Karbonhidrat %2$s g · Yağ %3$s g</string>
     <plurals name="photo_count">
         <item quantity="other">%1$d fotoğraf</item>
+    </plurals>
+    <string name="wednesday">Çarşamba</string>
+    <string name="sunday">Pazar</string>
+    <string name="program_upper_a">Üst A</string>
+    <string name="program_lower_a">Alt A</string>
+    <string name="program_upper_b">Üst B</string>
+    <string name="program_lower_b">Alt B</string>
+    <string name="edit_routine">Programı düzenle</string>
+    <string name="edit_routine_description">Günleri ve hareketleri düzenle, sonra kaydet. Kaydetmeden çıkarsan değişiklikler silinir.</string>
+    <string name="add_day">Gün ekle</string>
+    <string name="day_name">Gün adı</string>
+    <string name="program_name">Program adı</string>
+    <string name="new_program">Yeni program</string>
+    <string name="no_routine_days">Programda gün yok</string>
+    <string name="no_routine_days_description">Başlamak için bir gün ekle veya önerilen programı yükle.</string>
+    <string name="move_day_earlier">Öne al</string>
+    <string name="move_day_later">Sona al</string>
+    <string name="delete_day">Günü programdan çıkar</string>
+    <string name="delete_day_title">%1$s programdan çıkarılsın mı?</string>
+    <string name="delete_day_description">Bu gün ve hareketleri programdan kalkar. Kaydettiğin setler silinmez.</string>
+    <string name="add_exercise">Hareket ekle</string>
+    <string name="replace_exercise">Hareketi değiştir</string>
+    <string name="move_up">Yukarı taşı</string>
+    <string name="move_down">Aşağı taşı</string>
+    <string name="more_actions">Diğer işlemler</string>
+    <string name="pair_with_next">Sonrakiyle çift yap</string>
+    <string name="unpair">Çifti ayır</string>
+    <string name="remove_exercise">Programdan çıkar</string>
+    <string name="target_sets">Hedef set</string>
+    <string name="target_reps">Hedef tekrar</string>
+    <string name="target_reps_hint" tools:ignore="TypographyDashes">8, 8-12 veya 30-45 sn</string>
+    <string name="target_invalid" tools:ignore="TypographyDashes">Tekrar hedefini 8, 8-12 veya 30-45 sn biçiminde gir.</string>
+    <string name="exercise_name">Hareket adı</string>
+    <string name="exercise_name_required">Hareket adını gir.</string>
+    <string name="compound_exercise">Çok eklemli hareket (180 sn dinlenme)</string>
+    <string name="barbell_exercise">Standart 20 kg bar (plaka hesaplayıcı)</string>
+    <string name="compound_short">Çok eklemli</string>
+    <string name="isolation_short">Tek eklemli</string>
+    <string name="create_custom_exercise">Listede yok mu? Özel hareket oluştur</string>
+    <string name="custom_exercise">Özel hareket</string>
+    <string name="already_in_day">Bu günde var</string>
+    <string name="custom_name_taken">Bu ad hazır bir harekete ait. Listeden seç.</string>
+    <string name="custom_name_in_use">Programda bu adla başka bir hareket var.</string>
+    <string name="no_matching_exercises">Eşleşen hareket yok.</string>
+    <string name="save_routine">Programı kaydet</string>
+    <string name="load_recommended">Önerilen 4 günlük programı yükle</string>
+    <string name="load_recommended_title">Önerilen program yüklensin mi?</string>
+    <string name="load_recommended_description">Taslağın 4 günlük Üst/Alt programla değişir. Kaydetmeden önce düzenleyebilirsin.</string>
+    <string name="load">Yükle</string>
+    <string name="discard_changes_title">Değişiklikler silinsin mi?</string>
+    <string name="discard_changes_description">Kaydedilmemiş program değişikliklerin kaybolacak.</string>
+    <string name="discard">Değişiklikleri sil</string>
+    <string name="keep_editing">Düzenlemeye devam et</string>
+    <string name="history_title">Eski kayıtlar taşınsın mı?</string>
+    <string name="history_description">İşaretlediklerin yeni ada taşınır. İşaretlemediklerin eski adıyla kalır ve geçmişte görünmeye devam eder.</string>
+    <string name="history_exercise_hint">Hareket kayıtlarını yalnızca aynı hareketin başka bir adıysa taşı. Farklı hareketlerin ağırlıkları karşılaştırılamaz.</string>
+    <string name="history_day_label">Gün: %1$s → %2$s</string>
+    <string name="history_exercise_label">%1$s: %2$s → %3$s</string>
+    <string name="problem_no_days">Programa en az bir gün ekle.</string>
+    <string name="problem_too_many_days">Programda en fazla 7 gün olabilir.</string>
+    <string name="problem_blank_day_name">Her günün bir adı ve program adı olmalı.</string>
+    <string name="problem_duplicate_day_name">Gün adları benzersiz olmalı.</string>
+    <string name="problem_empty_day">Her güne en az bir hareket ekle.</string>
+    <string name="problem_too_many_exercises">Bir günde en fazla 40 hareket olabilir.</string>
+    <string name="problem_duplicate_exercise_name">İki farklı hareket aynı adı kullanıyor.</string>
+    <string name="problem_invalid_target">Set veya tekrar hedeflerinden biri geçersiz.</string>
+    <plurals name="history_log_count">
+        <item quantity="other">%1$d kayıt</item>
     </plurals>
 </resources>

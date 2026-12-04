@@ -3,6 +3,8 @@ package com.mcclabs.gimmer.ui
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -24,18 +26,27 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
 
 @Composable
-internal fun RoutineSettings(viewModel: WorkoutViewModel) {
+internal fun RoutineSettings(viewModel: WorkoutViewModel, onEditRoutine: () -> Unit) {
     val days by viewModel.days.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val clipboard = remember(context) { context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager }
     var showImport by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf<Int?>(null) }
+    val saving by viewModel.savingJson.collectAsStateWithLifecycle()
+    val createDocument = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        val routine = days
+        if (uri != null && routine != null) viewModel.saveRoutineDocument(uri, routine)
+    }
 
     SettingsCard(stringResource(R.string.routine), stringResource(R.string.routine_description)) {
-        Button(onClick = { showImport = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Button(onClick = onEditRoutine, enabled = days != null, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.edit_routine))
+        }
+        OutlinedButton(onClick = { showImport = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(stringResource(R.string.import_routine))
         }
         OutlinedButton(
@@ -54,6 +65,11 @@ internal fun RoutineSettings(viewModel: WorkoutViewModel) {
             enabled = days != null,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) { Text(stringResource(R.string.copy_routine)) }
+        OutlinedButton(
+            onClick = { createDocument.launch(context.getString(R.string.routine_filename, LocalDate.now().toString())) },
+            enabled = days != null && !saving,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) { Text(if (saving) stringResource(R.string.saving_file) else stringResource(R.string.save_routine_file)) }
         status?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall) }
     }
     if (showImport) RoutineImportSheet(viewModel, clipboard) { showImport = false }
@@ -70,6 +86,50 @@ private fun RoutineImportSheet(
     var preview by remember { mutableStateOf<List<WorkoutDay>?>(null) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<Int?>(null) }
+
+    fun review(text: String) {
+        busy = true
+        scope.launch {
+            try {
+                preview = withContext(Dispatchers.Default) { RoutineCodec.decode(text) }
+                error = null
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                error = R.string.routine_invalid
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    val openDocument = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null || busy) return@rememberLauncherForActivityResult
+        busy = true
+        preview = null
+        scope.launch {
+            val text = try {
+                // UTF-8 uses at most four bytes per character; RoutineCodec checks the character count.
+                viewModel.readTextDocument(uri, RoutineCodec.MAX_JSON_LENGTH * 4)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                error = R.string.routine_file_unreadable
+                busy = false
+                return@launch
+            }
+            busy = false
+            when {
+                text == null || text.length > RoutineCodec.MAX_JSON_LENGTH -> error = R.string.routine_too_large
+                text.isBlank() -> error = R.string.routine_invalid
+                else -> {
+                    // Long files skip the text field (and saved state) and go straight to review.
+                    draft = if (text.length <= EDITABLE_FILE_LENGTH) text else ""
+                    review(text)
+                }
+            }
+        }
+    }
 
     fun changeDraft(value: String) {
         if (busy) return
@@ -101,6 +161,10 @@ private fun RoutineImportSheet(
                     },
                     enabled = !busy,
                 ) { Text(stringResource(R.string.paste_clipboard)) }
+                OutlinedButton(
+                    onClick = { openDocument.launch(JSON_DOCUMENT_TYPES) },
+                    enabled = !busy,
+                ) { Text(stringResource(R.string.open_routine_file)) }
                 GimmerField(draft, ::changeDraft, stringResource(R.string.routine_json), modifier = Modifier.fillMaxWidth(),
                     placeholder = "{ \"routineVersion\": 1, \"days\": […] }",
                     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false), singleLine = false, maxLines = 8)
@@ -108,20 +172,7 @@ private fun RoutineImportSheet(
                 Button(
                     onClick = {
                         focus.clearFocus()
-                        busy = true
-                        val text = draft
-                        scope.launch {
-                            try {
-                                preview = withContext(Dispatchers.Default) { RoutineCodec.decode(text) }
-                                error = null
-                            } catch (cancelled: CancellationException) {
-                                throw cancelled
-                            } catch (_: Exception) {
-                                error = R.string.routine_invalid
-                            } finally {
-                                busy = false
-                            }
-                        }
+                        review(draft)
                     },
                     enabled = draft.isNotBlank() && !busy,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -152,3 +203,5 @@ private fun RoutineImportSheet(
         }
     }
 }
+
+private const val EDITABLE_FILE_LENGTH = 20_000

@@ -106,6 +106,7 @@ class WorkoutViewModel(application: Application, savedState: SavedStateHandle) :
     val exportedJson = MutableStateFlow("")
     val cloudBusy = MutableStateFlow(false)
     val savingJson = MutableStateFlow(false)
+    val restoringJson = MutableStateFlow(false)
     internal val automaticBackup = drivePreferences.automaticBackup
     internal val restoreOptions = MutableStateFlow<DriveRestoreOptions?>(null)
     private var restoreToken: String? = null
@@ -197,6 +198,35 @@ class WorkoutViewModel(application: Application, savedState: SavedStateHandle) :
         repository.replaceRoutine(days)
         onSaved()
     }
+
+    /** Unsaved editor state. It lives here so a rotation or a trip to another tab keeps the edits. */
+    internal val routineDraft = MutableStateFlow<RoutineDraft?>(null)
+    internal val savingRoutine = MutableStateFlow(false)
+
+    internal fun startRoutineEdit() {
+        if (routineDraft.value == null) days.value?.let { routineDraft.value = RoutineDraft(it) }
+    }
+
+    internal fun editRoutine(transform: (RoutineDraft) -> RoutineDraft) = routineDraft.update { it?.let(transform) }
+
+    internal fun loadRecommendedRoutine() =
+        editRoutine { it.copy(days = WorkoutCatalog.days, replacements = emptyList()) }
+
+    internal fun discardRoutineEdit() {
+        routineDraft.value = null
+    }
+
+    internal suspend fun routineHistoryOptions(draft: RoutineDraft) = repository.historyWithLogs(draft.historyChanges())
+
+    internal fun saveRoutineDraft(selected: Collection<HistoryChange>, onSaved: () -> Unit) {
+        val draft = routineDraft.value ?: return
+        if (!savingRoutine.compareAndSet(expect = false, update = true)) return
+        perform(R.string.routine_updated) {
+            repository.replaceRoutine(draft.normalized(), RoutineHistoryChanges(selected))
+            routineDraft.value = null
+            onSaved()
+        }.invokeOnCompletion { savingRoutine.value = false }
+    }
     fun updateLog(log: WorkoutLog, onSaved: () -> Unit) = perform(R.string.record_updated) {
         repository.update(log); onSaved()
     }
@@ -206,17 +236,52 @@ class WorkoutViewModel(application: Application, savedState: SavedStateHandle) :
     fun prepareExport() = perform(R.string.export_complete) { exportedJson.value = repository.exportAsJson() }
 
     fun saveJsonDocument(uri: Uri) {
-        if (savingJson.value) return
-        savingJson.value = true
-        perform(R.string.json_saved) {
-            val json = repository.exportAsJson()
-            withContext(Dispatchers.IO) {
-                val resolver = getApplication<Application>().contentResolver
-                checkNotNull(resolver.openOutputStream(uri, "wt")).bufferedWriter(Charsets.UTF_8).use {
-                    it.write(json)
-                }
-            }
+        if (!savingJson.compareAndSet(expect = false, update = true)) return
+        perform(R.string.json_saved) { writeTextDocument(uri, repository.exportAsJson()) }
+            .invokeOnCompletion { savingJson.value = false }
+    }
+
+    internal fun saveRoutineDocument(uri: Uri, days: List<WorkoutDay>) {
+        if (!savingJson.compareAndSet(expect = false, update = true)) return
+        perform(R.string.routine_file_saved) {
+            writeTextDocument(uri, withContext(Dispatchers.Default) { RoutineCodec.encode(days) })
         }.invokeOnCompletion { savingJson.value = false }
+    }
+
+    internal fun restoreJsonDocument(uri: Uri) {
+        if (!restoringJson.compareAndSet(expect = false, update = true)) return
+        viewModelScope.launch {
+            try {
+                val json = readTextDocument(uri, WorkoutRepository.MAX_BACKUP_BYTES)
+                val message = if (json == null) UiMessage(R.string.json_file_too_large)
+                    else UiMessage(R.string.restore_count, repository.restore(json))
+                eventChannel.send(message)
+            } catch (error: CancellationException) { throw error }
+            catch (_: Exception) { eventChannel.send(UiMessage(R.string.json_restore_failed)) }
+            finally { restoringJson.value = false }
+        }
+    }
+
+    /** Reads a UTF-8 text document picked by the user, or returns null when it exceeds [maxBytes]. */
+    internal suspend fun readTextDocument(uri: Uri, maxBytes: Int): String? = withContext(Dispatchers.IO) {
+        val resolver = getApplication<Application>().contentResolver
+        val bytes = checkNotNull(resolver.openInputStream(uri)).use { input ->
+            val output = java.io.ByteArrayOutputStream()
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                output.write(buffer, 0, count)
+                if (output.size() > maxBytes) return@withContext null
+            }
+            output.toByteArray()
+        }
+        String(bytes, Charsets.UTF_8).removePrefix("\uFEFF")
+    }
+
+    private suspend fun writeTextDocument(uri: Uri, text: String) = withContext(Dispatchers.IO) {
+        val resolver = getApplication<Application>().contentResolver
+        checkNotNull(resolver.openOutputStream(uri, "wt")).bufferedWriter(Charsets.UTF_8).use { it.write(text) }
     }
 
     internal val progressPhotos = repository.progressPhotos

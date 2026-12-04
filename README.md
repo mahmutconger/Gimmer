@@ -35,6 +35,7 @@ Gimmer, kas geliştirme antrenmanlarını, öğünlerini ve toparlanma kayıtlar
 
 - Bir hareketi açtığında **son setin ağırlığı ve tekrar sayısı** gelir. Büyük artı ve eksi düğmeleriyle ağırlığı 2,5 kg, tekrarı 1 adım değiştir.
 - Isınma ve çalışma setlerini ayrı kaydet. Her sete **RIR** (yedekte kalan tekrar) ve isteğe bağlı not ekleyebilirsin.
+- Hazır program haftada 4 gün **Üst/Alt** bölünmesidir: Pazartesi Üst A, Salı Alt A, Perşembe Üst B, Cuma Alt B. Her gün 6–7 hareket ve yaklaşık 60 dakikadır. Her hareketin bilgi sayfasında kısa uygulama adımları bulunur.
 - Hazır programdaki **A1/A2 çiftlerinde** ilk çalışma setini kaydedince eş hareket açılır. A2’den sonra çiftin daha uzun dinlenme süresi uygulanır. Tekli hareketlerde sayaç bileşik hareketlerde **180 saniye**, izole hareketlerde **90 saniye** başlar. Zamanlayıcıyı elle de kullanabilirsin.
 - Bar hareketinde plaka hesaplayıcıyı aç. **20 kg barın** her tarafına takılacak plakaları gör. Hedef tam yüklenemediğinde, hesaplayıcı hedefi aşmayan en yakın ağırlığı gösterir.
 
@@ -49,8 +50,9 @@ Gimmer, kas geliştirme antrenmanlarını, öğünlerini ve toparlanma kayıtlar
 
 | İşlem | Nereden yapılır? |
 | --- | --- |
-| **Antrenman programını değiştir** | **Ayarlar → Antrenman programı** bölümünden programı JSON olarak kopyala. Düzenlediğin metni içe aktar, önizle ve onayla. Bu işlem etkin programı değiştirir ve kayıtlı set geçmişini korur. [JSON biçimi ve örnek](docs/program-json.md) |
-| **Kayıtlarının bir dosya kopyasını al** | **Ayarlar → Veri aktarımı → JSON dosyasını indir** ile antrenman, beslenme, vücut ağırlığı ve uyku kayıtlarını kaydet. Özel programın da dosyaya eklenir. |
+| **Programı uygulamada düzenle** | **Ayarlar → Antrenman programı → Programı düzenle** veya antrenman ekranındaki kalem simgesiyle düzenleyiciyi aç. Gün ekle, sil, yeniden adlandır ve sırala. Hareket ekle, çıkar, değiştir, set ve tekrar hedefini ayarla, A1/A2 çifti kur veya ayır. Katalogda olmayan hareketler için özel hareket oluştur. Kaydederken, değiştirdiğin hareketin veya yeniden adlandırdığın günün eski setlerini yeni ada taşımak isteyip istemediğin sorulur. |
+| **Antrenman programını JSON ile değiştir** | **Ayarlar → Antrenman programı** bölümünden programı JSON olarak kopyala veya **Programı dosyaya kaydet** ile `.json` dosyası al. Düzenlediğin metni yapıştırarak ya da **Dosyadan aç** ile içe aktar, önizle ve onayla. Bu işlem etkin programı değiştirir ve kayıtlı set geçmişini korur. [JSON biçimi ve örnek](docs/program-json.md) |
+| **Kayıtlarının bir dosya kopyasını al** | **Ayarlar → Veri aktarımı → JSON dosyasını indir** ile antrenman, beslenme, vücut ağırlığı ve uyku kayıtlarını kaydet. Özel programın da dosyaya eklenir. **JSON dosyasından geri yükle** bu dosyadaki eksik kayıtları uygulamaya ekler; mevcut kayıtlar silinmez. |
 | **Drive’a yedekle veya geri yükle** | **Ayarlar → Bulut yedeği** bölümünden elle yedekle ya da 1 saat, 6 saat, 24 saat veya 7 gün aralığı seç. Android, arka plan koşulları uygun olduğunda otomatik işi çalıştırır. Her kurulumun son beş yedek sürümünden birini seçebilirsin. [Drive kurulum rehberi](PREMIUM_SETUP.md) |
 
 Antrenman, öğün ve ölçüm kayıtları cihazda saklanır. Çevrimiçi ürün araması ile Drive yedeklemesi bağlantı gerektirir.

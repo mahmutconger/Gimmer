@@ -18,6 +18,7 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.FitnessCenter
@@ -53,7 +54,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 @Composable
-fun WorkoutScreen(viewModel: WorkoutViewModel, bottomSpace: Dp) {
+fun WorkoutScreen(viewModel: WorkoutViewModel, bottomSpace: Dp, onEditRoutine: () -> Unit) {
     val activeDays by viewModel.days.collectAsStateWithLifecycle()
     val days = activeDays
     if (days == null) {
@@ -113,8 +114,13 @@ fun WorkoutScreen(viewModel: WorkoutViewModel, bottomSpace: Dp) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     SectionTitle(stringResource(R.string.exercises))
-                    Text(pluralStringResource(R.plurals.exercise_count, day.exercises.size, day.exercises.size), style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(pluralStringResource(R.plurals.exercise_count, day.exercises.size, day.exercises.size),
+                            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        IconButton(onClick = onEditRoutine) {
+                            Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.edit_routine))
+                        }
+                    }
                 }
             }
             val pairs = day.pairs.sortedBy { pair -> day.exercises.indexOfFirst { it.id == pair.firstId } }

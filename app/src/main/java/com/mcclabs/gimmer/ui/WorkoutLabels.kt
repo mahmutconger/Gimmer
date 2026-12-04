@@ -64,9 +64,11 @@ internal fun workoutDayName(name: String): String {
     val label = when (name) {
         "Pazartesi" -> R.string.monday
         "Salı" -> R.string.tuesday
+        "Çarşamba" -> R.string.wednesday
         "Perşembe" -> R.string.thursday
         "Cuma" -> R.string.friday
         "Cumartesi" -> R.string.saturday
+        "Pazar" -> R.string.sunday
         else -> return name
     }
     return stringResource(label)
@@ -80,6 +82,10 @@ internal fun WorkoutDay.localizedProgramName(): String {
         "İtiş" -> R.string.program_push
         "Çekiş" -> R.string.program_pull
         "Bacak B" -> R.string.program_legs
+        "Üst A" -> R.string.program_upper_a
+        "Alt A" -> R.string.program_lower_a
+        "Üst B" -> R.string.program_upper_b
+        "Alt B" -> R.string.program_lower_b
         else -> return programName
     }
     return stringResource(label)

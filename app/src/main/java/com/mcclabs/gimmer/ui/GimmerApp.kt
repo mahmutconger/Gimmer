@@ -57,6 +57,7 @@ private const val EXERCISE_HISTORY = "progress/detail/{name}"
 private const val KEYED_EXERCISE_HISTORY = "progress/exercise/{exerciseId}/{name}"
 private const val PROGRESS_PHOTOS = "progress/photos"
 private const val FOOD_SEARCH = "nutrition/food/{meal}/{date}"
+private const val ROUTINE_EDITOR = "settings/routine"
 
 @Composable
 fun GimmerApp(viewModel: WorkoutViewModel = viewModel()) {
@@ -87,7 +88,8 @@ private fun GimmerNavigationHost(viewModel: WorkoutViewModel) {
         modifier = Modifier.fillMaxSize().imePadding(),
         bottomBar = {
             if (currentRoute != EXERCISE_HISTORY && currentRoute != KEYED_EXERCISE_HISTORY &&
-                currentRoute != FOOD_SEARCH && currentRoute != PROGRESS_PHOTOS && !imeVisible) {
+                currentRoute != FOOD_SEARCH && currentRoute != PROGRESS_PHOTOS && currentRoute != ROUTINE_EDITOR &&
+                !imeVisible) {
                 GimmerNavigation(currentRoute, viewModel.restTimer) { destination ->
                     if (currentRoute != destination.route) {
                         navController.navigate(destination.route) {
@@ -110,7 +112,11 @@ private fun GimmerNavigationHost(viewModel: WorkoutViewModel) {
                 end = contentPadding.calculateEndPadding(direction),
             ).consumeWindowInsets(contentPadding),
         ) {
-            composable(Destination.Workout.route) { WorkoutScreen(viewModel, contentPadding.calculateBottomPadding()) }
+            composable(Destination.Workout.route) {
+                WorkoutScreen(viewModel, contentPadding.calculateBottomPadding()) {
+                    navController.navigate(ROUTINE_EDITOR) { launchSingleTop = true }
+                }
+            }
             composable(Destination.Timer.route) {
                 RestTimerScreen(viewModel, contentPadding.calculateBottomPadding())
             }
@@ -128,7 +134,14 @@ private fun GimmerNavigationHost(viewModel: WorkoutViewModel) {
                     navController.popBackStack()
                 }
             }
-            composable(Destination.Settings.route) { SettingsScreen(viewModel, contentPadding.calculateBottomPadding()) }
+            composable(Destination.Settings.route) {
+                SettingsScreen(viewModel, contentPadding.calculateBottomPadding()) {
+                    navController.navigate(ROUTINE_EDITOR) { launchSingleTop = true }
+                }
+            }
+            composable(ROUTINE_EDITOR) {
+                RoutineEditorScreen(viewModel, contentPadding.calculateBottomPadding()) { navController.popBackStack() }
+            }
             composable(Destination.Progress.route) {
                 ProgressScreen(viewModel, contentPadding.calculateBottomPadding(), onPhotos = {
                     navController.navigate(PROGRESS_PHOTOS) { launchSingleTop = true }

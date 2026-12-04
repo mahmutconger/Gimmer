@@ -23,13 +23,17 @@ import com.mcclabs.gimmer.R
 import java.time.LocalDate
 
 @Composable
-fun SettingsScreen(viewModel: WorkoutViewModel, bottomSpace: Dp) {
+fun SettingsScreen(viewModel: WorkoutViewModel, bottomSpace: Dp, onEditRoutine: () -> Unit) {
     val context = LocalContext.current
     val json by viewModel.exportedJson.collectAsStateWithLifecycle()
     val saving by viewModel.savingJson.collectAsStateWithLifecycle()
+    val restoring by viewModel.restoringJson.collectAsStateWithLifecycle()
     var copyStatus by rememberSaveable { mutableStateOf<Int?>(null) }
     val createDocument = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) {
         it?.let(viewModel::saveJsonDocument)
+    }
+    val openDocument = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) {
+        it?.let(viewModel::restoreJsonDocument)
     }
 
     Column(
@@ -39,13 +43,20 @@ fun SettingsScreen(viewModel: WorkoutViewModel, bottomSpace: Dp) {
         ScreenHeading(stringResource(R.string.settings), stringResource(R.string.settings_description))
         LanguageSettings(viewModel)
         DriveSettings(viewModel)
-        RoutineSettings(viewModel)
+        RoutineSettings(viewModel, onEditRoutine)
         SettingsCard(stringResource(R.string.data_export), stringResource(R.string.data_export_description)) {
             Button(
                 onClick = { createDocument.launch(context.getString(R.string.backup_filename, LocalDate.now().toString())) },
                 enabled = !saving,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) { Text(if (saving) stringResource(R.string.saving_file) else stringResource(R.string.download_json)) }
+            OutlinedButton(
+                onClick = { openDocument.launch(JSON_DOCUMENT_TYPES) },
+                enabled = !restoring,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) { Text(if (restoring) stringResource(R.string.restoring_file) else stringResource(R.string.restore_json_file)) }
+            Text(stringResource(R.string.restore_json_file_description), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedButton(onClick = {
                 copyStatus = null
                 viewModel.prepareExport()
@@ -80,6 +91,9 @@ fun SettingsScreen(viewModel: WorkoutViewModel, bottomSpace: Dp) {
         }
     }
 }
+
+/** Some file managers label .json files as plain text or a generic binary, so accept those too. */
+internal val JSON_DOCUMENT_TYPES = arrayOf("application/json", "text/*", "application/octet-stream")
 
 @Composable
 internal fun SettingsCard(title: String, description: String, content: @Composable () -> Unit) {

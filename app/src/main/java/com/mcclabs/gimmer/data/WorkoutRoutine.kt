@@ -35,6 +35,14 @@ internal object RoutineCodec {
 
     fun encode(days: List<WorkoutDay>): String = gson.toJson(toJson(days))
 
+    /** Accepts targets such as 8, 8-12 or 30-45 sn. */
+    fun isValidTarget(reps: String): Boolean {
+        val range = repetitionTarget.matchEntire(reps.trim()) ?: return false
+        val lower = range.groupValues[1].toInt()
+        val upper = range.groupValues[2].toIntOrNull() ?: lower
+        return lower <= upper && upper <= 1000
+    }
+
     fun toJson(days: List<WorkoutDay>): JsonObject = gson.toJsonTree(
         mapOf("routineVersion" to 1, "days" to days.map { day ->
             mapOf("id" to day.id, "name" to day.name, "programName" to day.programName,
@@ -81,12 +89,7 @@ internal object RoutineCodec {
                 val targetSets = row.integer("targetSets")
                 require(targetSets in 1..100) { "Hedef set sayısı 1 ile 100 arasında olmalı." }
                 val reps = row.text("targetReps", 20)
-                val range = repetitionTarget.matchEntire(reps)
-                val lower = range?.groupValues?.get(1)?.toIntOrNull()
-                val upper = range?.groupValues?.get(2)?.toIntOrNull() ?: lower
-                require(lower != null && upper != null && lower <= upper && upper <= 1000) {
-                    "Tekrar hedefini 8, 8-12 veya 30-45 sn biçiminde gir."
-                }
+                require(isValidTarget(reps)) { "Tekrar hedefini 8, 8-12 veya 30-45 sn biçiminde gir." }
                 val exercise = Exercise(exerciseId, catalog?.name ?: displayName, targetSets,
                     reps.replace('–', '-'), row.text("muscleGroup", 100),
                     row.boolean("isCompound"), row.boolean("isBarbell"), displayName)

@@ -63,6 +63,26 @@ interface WorkoutLogDao {
     @Insert
     suspend fun insertAll(logs: List<WorkoutLog>)
 
+    @Query("""
+        SELECT COUNT(*) FROM workout_logs
+        WHERE dayName = :day AND (exerciseId = :exerciseId OR (exerciseId IS NULL AND exerciseName = :name))
+    """)
+    suspend fun countExerciseHistory(day: String, exerciseId: String, name: String): Int
+
+    @Query("SELECT COUNT(*) FROM workout_logs WHERE dayName = :day")
+    suspend fun countDayHistory(day: String): Int
+
+    @Query("""
+        UPDATE workout_logs SET exerciseId = :toId, exerciseName = :toName, muscleGroup = :muscleGroup,
+            isCompound = :isCompound
+        WHERE dayName = :day AND (exerciseId = :fromId OR (exerciseId IS NULL AND exerciseName = :fromName))
+    """)
+    suspend fun moveExerciseHistory(day: String, fromId: String, fromName: String, toId: String, toName: String,
+        muscleGroup: String, isCompound: Boolean): Int
+
+    @Query("UPDATE workout_logs SET dayName = :to WHERE dayName = :from")
+    suspend fun renameDayHistory(from: String, to: String): Int
+
     @Query("""SELECT * FROM workout_logs
         WHERE (:name = '' OR instr(lower(exerciseName), lower(:name)) > 0)
         AND """ + HISTORY_FILTER + " ORDER BY dateTimestamp ASC, id ASC")

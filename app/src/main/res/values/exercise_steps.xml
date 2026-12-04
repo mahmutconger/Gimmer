@@ -1,9 +1,79 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="Typos">
     <string-array name="machine_chest_press_steps">
         <item>Koltuğu, tutacaklar göğsünün orta hizasına gelecek şekilde ayarla. Ayaklarını yere sağlam bas.</item>
         <item>Göğsünü yukarıda tut; kürek kemiklerini geriye ve aşağıya sabitle. Belini aşırı çukurlaştırma.</item>
         <item>Bileklerini düz tutarak tutacakları kontrollü biçimde ileri it. Dirseklerini sertçe kilitleme.</item>
         <item>Nefes alarak yavaşça başlangıç konumuna dön. Omuzlarını öne düşürme.</item>
+    </string-array>
+
+    <string-array name="incline_db_press_steps">
+        <item>Sehpayı 15–30 derece eğime ayarla. Dambılları dizlerinden göğsünün üstüne kaldırarak yerleş.</item>
+        <item>Kürek kemiklerini geriye ve aşağıya sabitle, ayaklarını yere bas. Sehpa daha dik olursa iş ön omuza kayar.</item>
+        <item>Dambılları üst göğsünün yanlarına, dirsekler gövdeyle yaklaşık 45 derece açı yapacak şekilde yavaşça indir.</item>
+        <item>Nefes vererek yukarı it. Tepede dambılları çarpıştırma ve omuzlarını sehpadan kaldırma.</item>
+    </string-array>
+
+    <string-array name="incline_smith_press_steps">
+        <item>Eğimli sehpayı 15–30 dereceye ayarla ve barın üst göğsüne inecek şekilde sehpayı konumlandır.</item>
+        <item>Barı omuz genişliğinden biraz geniş tut. Kürek kemiklerini geriye ve aşağıya sabitle.</item>
+        <item>Kilidi açıp barı köprücük kemiğinin biraz altına kontrollü indir. Dirseklerini 90 derece yana açma.</item>
+        <item>Barı göğsünden sektirmeden yukarı it. Sette bitince barı kancalara çevirip kilitle.</item>
+    </string-array>
+
+    <string-array name="barbell_bench_press_steps">
+        <item>Sehpaya uzan, gözlerin barın altında olsun. Ayaklarını yere sağlam bas, kürek kemiklerini geriye ve aşağıya sıkıştır.</item>
+        <item>Barı omuz genişliğinden biraz geniş, başparmakların barı saracak şekilde tut ve raftan kaldır.</item>
+        <item>Barı göğsünün orta-alt kısmına kontrollü indir. Dirsekler gövdeyle yaklaşık 45–70 derece açı yapsın.</item>
+        <item>Barı sektirmeden ve kalçanı kaldırmadan yukarı it. Ağır setlerde bir yardımcı veya güvenlik pimi kullan.</item>
+    </string-array>
+
+    <string-array name="db_bench_press_steps">
+        <item>Dambılları dizlerinden kaldırarak düz sehpaya uzan. Ayaklarını yere bas.</item>
+        <item>Kürek kemiklerini geriye ve aşağıya sabitle. Avuç içleri karşıya veya hafif içe baksın, bilekler düz kalsın.</item>
+        <item>Dambılları göğsünün yanlarına yavaşça indir. Dirsekler gövdeyle 30–60 derece açı yapsın.</item>
+        <item>Nefes vererek yukarı it. Tepede dambılları çarpıştırma ve inişi hızlı bırakma.</item>
+    </string-array>
+
+    <string-array name="assisted_dip_steps">
+        <item>Destek ağırlığını seç, dizlerini pede yerleştir ve paralel barları sıkıca kavra.</item>
+        <item>Omuzlarını aşağı bastır, kulaklarından uzak tut. Gövdeni hafif öne eğersen göğüs, dik tutarsan arka kol daha çok çalışır.</item>
+        <item>Dirseklerini bükerek omzun rahat ettiği derinliğe kadar kontrollü in. Omzun öne yuvarlanmasın.</item>
+        <item>Avuçlarından iterek yukarı çık. Omuzda sıkışma hissedersen hareketi daha sığ yap.</item>
+    </string-array>
+
+    <string-array name="push_up_steps">
+        <item>Ellerini omuz genişliğinden biraz açık yere koy. Başından topuklarına kadar düz bir çizgi oluştur.</item>
+        <item>Karnını ve kalçanı sık ki belin çökmesin. Boynunu nötr tut, yere bak.</item>
+        <item>Dirsekler gövdeyle 30–45 derece açı yapacak şekilde göğsün yere yaklaşana kadar in.</item>
+        <item>Yeri iterek yukarı çık. Zor geliyorsa ellerini sehpaya koy, kolay geliyorsa ayaklarını yükselt.</item>
+    </string-array>
+
+    <string-array name="high_to_low_cable_fly_steps">
+        <item>Makaraları omuz hizasının üstüne ayarla. Tutamaçları al, bir ayağın önde dengeli dur.</item>
+        <item>Göğsünü aç, omuzlarını geride tut. Dirseklerini hafif bük ve bu açıyı set boyunca değiştirme.</item>
+        <item>Kollarını yukarıdan aşağı ve öne doğru yay çizerek alt göğüs hizasında birleştir, 1 saniye sık.</item>
+        <item>Yavaşça geri aç. Gövdeni sallama ve hareketi itişe çevirme.</item>
+    </string-array>
+
+    <string-array name="low_to_high_cable_fly_steps">
+        <item>Makaraları en alta ayarla. Tutamaçları al ve bir ayağın önde dur.</item>
+        <item>Göğsünü aç, kürek kemiklerini sabitle. Dirseklerin hafif bükülü kalsın.</item>
+        <item>Kollarını aşağıdan yukarı ve içe doğru kaldırarak üst göğüs hizasında birleştir, kısa bir an sık.</item>
+        <item>Kontrollü şekilde geri indir. Omuzlarını kulaklarına çekme ve dirseklerini fazla bükme.</item>
+    </string-array>
+
+    <string-array name="cable_fly_steps">
+        <item>Makaraları göğüs hizasına ayarla. Tutamaçları al ve bir adım öne çıkarak dengeli dur.</item>
+        <item>Göğsünü aç, omuzlarını geride ve aşağıda tut. Dirseklerin hafif bükülü kalsın.</item>
+        <item>Kollarını sarılır gibi önde birleştir ve göğsünü 1 saniye sık.</item>
+        <item>Göğsünde gerilim hissedene kadar yavaşça geri aç. Gövdeni savurma ve aşırı ağırlık seçme.</item>
+    </string-array>
+
+    <string-array name="pec_deck_steps">
+        <item>Koltuğu, tutamaçlar veya pedler göğüs hizasına gelecek şekilde ayarla. Sırtını tamamen yasla.</item>
+        <item>Göğsünü aç, omuzlarını geride tut. Dirseklerin hafif bükülü olsun.</item>
+        <item>Kollarını önde birleştir ve göğsünü kısa bir an sık.</item>
+        <item>Kontrollü şekilde geri aç. Omuzların öne düşmesin, dirsekler omuz hizasının üstüne çıkmasın.</item>
     </string-array>
 
     <string-array name="lat_pulldown_steps">
@@ -13,10 +83,395 @@
         <item>Gövdeni sallamadan barı yavaşça yukarı bırak. Omuz ekleminde ağrı varsa hareketi durdur.</item>
     </string-array>
 
+    <string-array name="close_grip_lat_pulldown_steps">
+        <item>Diz pedini sabitle ve dar, avuç içleri birbirine bakan tutamacı kavra.</item>
+        <item>Göğsünü yukarı kaldır, gövdeni hafif geriye eğ. Harekete omuzlarını aşağı çekerek başla.</item>
+        <item>Dirseklerini gövdene yakın tutarak kalçana doğru çek ve tutamacı üst göğsüne getir. Altta sırtını sık.</item>
+        <item>Kollarını yukarıda tamamen uzatana kadar yavaşça bırak. Gövdeni sallayarak çekme.</item>
+    </string-array>
+
+    <string-array name="assisted_pull_up_steps">
+        <item>Destek ağırlığını seç, dizlerini pede koy ve barı omuz genişliğinden biraz geniş tut.</item>
+        <item>Kolların düzken önce omuzlarını aşağı çek, sonra dirseklerini aşağı ve geriye sürerek yüksel.</item>
+        <item>Göğsün bara yaklaşana kadar çık. Boynunu uzatma, belini aşırı çukurlaştırma.</item>
+        <item>Kollarını tamamen uzatana kadar kontrollü in. Güçlendikçe destek ağırlığını azalt.</item>
+    </string-array>
+
+    <string-array name="pull_up_steps">
+        <item>Barı omuz genişliğinden biraz geniş ve avuç içleri öne bakacak şekilde tut. Karnını sık, bacaklarını sabit tut.</item>
+        <item>Kolların düzken önce omuzlarını aşağı çek, ardından dirseklerini aşağı ve geriye sürerek yüksel.</item>
+        <item>Göğsün bara yaklaşana kadar çık. Sallanma ve tekmeleme ile momentum kazanma.</item>
+        <item>Kollarını tamamen uzatana kadar yavaşça in. Hedef tekrarı tamamlayamıyorsan destekli barfiks veya bant kullan.</item>
+    </string-array>
+
+    <string-array name="chin_up_steps">
+        <item>Barı omuz genişliğinde, avuç içleri sana bakacak şekilde tut. Karnını sık.</item>
+        <item>Önce omuzlarını aşağı çek, sonra dirseklerini öne ve aşağı yönlendirerek yüksel.</item>
+        <item>Çenen barın üstüne çıkana kadar çek. Gövdeni dik tut, belini çukurlaştırma.</item>
+        <item>Kollarını tamamen uzatana kadar kontrollü in. Yarım tekrar yapma.</item>
+    </string-array>
+
+    <string-array name="seated_cable_row_steps">
+        <item>Ayaklarını platforma koy, dizlerin hafif bükülü olsun. Tutamacı al ve gövdeni dik oturt.</item>
+        <item>Göğsünü yukarıda, belini nötr tut. Çekişe kürek kemiklerini geriye alarak başla.</item>
+        <item>Tutamacı karnına doğru çek, dirseklerini gövdene yakın geriye sür. Sonda kürek kemiklerini 1 saniye sık.</item>
+        <item>Kollarını uzatıp kürek kemiklerinin öne kaymasına izin vererek yavaşça bırak. Gövdeni ileri geri sallama.</item>
+    </string-array>
+
+    <string-array name="single_arm_cable_row_steps">
+        <item>Makarayı göğüs hizasına ayarla, tek tutamacı al ve kablodan bir adım geri çekil.</item>
+        <item>Göğsünü aç, kalçanı ve gövdeni kabloya dönük sabit tut.</item>
+        <item>Önce kürek kemiğini geriye al, sonra dirseğini kalçana doğru çek.</item>
+        <item>Kolunu öne uzatarak yavaşça bırak. Gövdeni döndürerek çekme; iki tarafı da aynı tekrarla çalış.</item>
+    </string-array>
+
+    <string-array name="chest_supported_row_steps">
+        <item>Göğüs pedini, tutamaçlara kollar tamamen uzanmışken yetişecek şekilde ayarla.</item>
+        <item>Göğsünü pede yasla ve set boyunca pedden ayırma. Bu belindeki yükü azaltır.</item>
+        <item>Kürek kemiklerini geriye alıp dirseklerini geriye çek. Sonda sırtını kısa bir an sık.</item>
+        <item>Kollarını uzatarak yavaşça bırak. Ağırlığı göğsünü pedden kaldırarak kaldırma.</item>
+    </string-array>
+
+    <string-array name="machine_row_steps">
+        <item>Koltuğu, tutamaçlar göğsünün ortasına gelecek şekilde ayarla. Göğsünü desteğe yasla.</item>
+        <item>Tutamaçları kavra, omuzlarını aşağıda tut.</item>
+        <item>Kürek kemiklerini geriye sıkıştırarak tutamaçları gövdene çek.</item>
+        <item>Ağırlığı kontrollü bırak. Momentumla çekme, yığının çarpmasına izin verme.</item>
+    </string-array>
+
+    <string-array name="one_arm_db_row_steps">
+        <item>Bir elini ve aynı taraftaki dizini sehpaya koy. Sırtın düz ve yere yakın paralel olsun.</item>
+        <item>Diğer elinle dambılı al, kolun omzunun altında sarksın. Karnını sık.</item>
+        <item>Dambılı kalçana doğru çek, dirseğin gövdene yakın kalsın. Üstte kürek kemiğini sık.</item>
+        <item>Dambılı yavaşça indir. Gövdeni döndürerek kaldırma; diğer tarafla aynı tekrarı yap.</item>
+    </string-array>
+
+    <string-array name="barbell_row_steps">
+        <item>Barı omuz genişliğinde tut. Kalçadan menteşe yaparak gövdeni 30–45 derece öne eğ, dizlerin hafif bükülü olsun.</item>
+        <item>Belini nötr tut ve karnını sık. Bar dizlerinin hemen altında asılı başlasın.</item>
+        <item>Kürek kemiklerini geriye alarak barı karnına çek. Üstte sırtını sık.</item>
+        <item>Barı kontrollü indir. Belini yuvarlama ve gövdeni kaldırarak hile yapma.</item>
+    </string-array>
+
+    <string-array name="straight_arm_pulldown_steps">
+        <item>Makarayı en üste ayarla ve düz bar ya da halat tak. Bir adım geri çekil, kalçadan hafif öne eğil.</item>
+        <item>Dirseklerini hafif bükülü kilitle; bu açı set boyunca değişmesin.</item>
+        <item>Barı kollarını bükmeden yay çizerek kalçana doğru indir ve sırt kaslarını sık.</item>
+        <item>Kollarını yavaşça göz hizasına kadar geri kaldır. Hareketi arka kol itişine çevirme.</item>
+    </string-array>
+
+    <string-array name="db_shrug_steps">
+        <item>Dambılları iki yanında tut, dik dur ve kollarını gevşek bırak.</item>
+        <item>Omuzlarını kulaklarına doğru dümdüz yukarı kaldır. Omuzlarını döndürme.</item>
+        <item>Tepede 1 saniye bekle ve üst sırtını sık.</item>
+        <item>Omuzlarını tamamen aşağı indir. Kollarını bükerek veya başını öne iterek kaldırma.</item>
+    </string-array>
+
+    <string-array name="seated_db_shoulder_press_steps">
+        <item>Sehpayı dik ya da dike yakın ayarla. Dambılları omuz hizasına kaldır, sırtını sehpaya yasla.</item>
+        <item>Dirsekleri tam yana değil, gövdenin biraz önüne al (30–45 derece). Karnını sık, belini aşırı çukurlaştırma.</item>
+        <item>Dambılları yukarı it; tepede birbirine yaklaşsınlar ama çarpışmasınlar.</item>
+        <item>Dambılları omuz hizasına yavaşça indir. Omuzlarını kulaklarına çekme.</item>
+    </string-array>
+
+    <string-array name="machine_shoulder_press_steps">
+        <item>Koltuğu, tutamaçlar omuz hizasında olacak şekilde ayarla. Sırtını tamamen yasla.</item>
+        <item>Tutamaçları kavra, kürek kemiklerini geriye ve aşağıya sabitle.</item>
+        <item>Tutamaçları yukarı it; dirseklerini sertçe kilitleme.</item>
+        <item>Omuz hizasına kontrollü indir. Omuzlarını kaldırma, aşırı ağırlık seçme.</item>
+    </string-array>
+
+    <string-array name="arnold_press_steps">
+        <item>Sehpaya otur, dambılları göğsünün önünde avuç içleri sana bakacak şekilde tut.</item>
+        <item>Dirseklerin gövdene yakın başlasın. Karnını sık ve sırtını yasla.</item>
+        <item>Dambılları yukarı iterken avuç içlerini dışa çevir; tepede avuçların öne baksın.</item>
+        <item>İnerken hareketi tersine çevirip başlangıca dön. Ağırlığı savurma, belinden güç alma.</item>
+    </string-array>
+
+    <string-array name="overhead_press_steps">
+        <item>Barı omuz genişliğinden biraz geniş tut, omuz hizasında başlat. Ayakların kalça genişliğinde olsun.</item>
+        <item>Kalçanı ve karnını sık, kaburgalarını aşağıda tut. Belini geriye kaçırma.</item>
+        <item>Barı dikey hatta yukarı it; bar başını geçerken başını hafifçe öne al ki bar vücut hattında kalsın.</item>
+        <item>Barı kontrollü şekilde omuz hizasına indir. Barın vücudundan uzaklaşmasına izin verme.</item>
+    </string-array>
+
+    <string-array name="db_lateral_raise_steps">
+        <item>Dambılları yanlarında tut, dirseklerini hafifçe bük. Dik dur, karnını sık.</item>
+        <item>Kollarını tam yana değil, yaklaşık 30 derece önde olacak şekilde kaldır; bu omuz sıkışmasını azaltır.</item>
+        <item>Kollarını omuz hizasına kadar kaldır ve kısa bir an tut.</item>
+        <item>Dambılları yavaşça indir. Ağırlığı savurma, omuzlarını kulaklarına çekme.</item>
+    </string-array>
+
+    <string-array name="cable_lateral_raise_steps">
+        <item>Makarayı en alta ayarla. Kabloyu karşı elinle al ve makinenin yanında dur.</item>
+        <item>Boştaki elinle makineye tutun, gövdeni dik ve sabit tut. Dirseğin hafif bükülü olsun.</item>
+        <item>Kolunu yana ve hafif öne doğru omuz hizasına kadar kaldır, kısa bir an tut.</item>
+        <item>Yavaşça indir; kablo gerginliği altta da kalsın. Gövdeni yana yatırarak kaldırma.</item>
+    </string-array>
+
+    <string-array name="face_pull_steps">
+        <item>Makarayı yüz hizasına ayarla ve halat tak. Halatı avuçlar aşağıya bakacak şekilde tut, bir adım geri çekil.</item>
+        <item>Dik dur, karnını sık. Boynunu öne itme.</item>
+        <item>Halatı yüzüne doğru çek; dirseklerin yüksek ve dışa açık olsun, sonda ellerini kulaklarının yanına doğru dışa çevir.</item>
+        <item>Kollarını öne uzatarak yavaşça bırak. Halatı göğsüne çekme, dirseklerini düşürme.</item>
+    </string-array>
+
+    <string-array name="reverse_pec_deck_steps">
+        <item>Makineye yüzünle otur, göğsünü pede yasla. Tutamaçları omuz hizasında tut.</item>
+        <item>Dirseklerini hafifçe bük ve omuzlarını aşağıda tut.</item>
+        <item>Kollarını geniş bir yay çizerek geriye aç; arka omzunu çalıştırmaya odaklan.</item>
+        <item>Kontrollü şekilde başlangıca dön. Ağırlığı savurma, aşırı ağırlık seçme.</item>
+    </string-array>
+
+    <string-array name="rear_delt_fly_steps">
+        <item>Dizlerini hafif bük ve kalçadan menteşe yaparak gövdeni öne eğ ya da göğsünü eğimli sehpaya yasla.</item>
+        <item>Dambıllar omuzlarının altında asılı dursun. Dirseklerin hafif bükülü olsun, sırtın düz kalsın.</item>
+        <item>Kollarını yana doğru omuz hizasına kadar aç ve kısa bir an tut.</item>
+        <item>Yavaşça indir. Gövdeni kaldırarak veya ağırlığı savurarak hile yapma.</item>
+    </string-array>
+
+    <string-array name="incline_db_curl_steps">
+        <item>Sehpayı 45–60 derece eğime ayarla. Sırtın tamamen dayalı otur, kolların omuzlarından aşağı sarksın.</item>
+        <item>Dirseklerin gövdenin biraz arkasında kalsın; set boyunca omuzlarını öne getirme.</item>
+        <item>Avuç içleri yukarı bakarak dambılları kaldır ve tepede ön kolunu sık.</item>
+        <item>Altta kolların düzleşene kadar yavaşça indir. Altta gevşeyip dambılları sektirme.</item>
+    </string-array>
+
+    <string-array name="hammer_curl_steps">
+        <item>Dambılları yanlarında, avuç içleri birbirine bakacak şekilde tut. Dik dur, karnını sık.</item>
+        <item>Dirseklerini gövdenin yanında sabitle.</item>
+        <item>Bileğini çevirmeden dambılları omzuna doğru kaldır.</item>
+        <item>Kontrollü indir. Gövdeni sallama ve dirseklerini öne kaçırma.</item>
+    </string-array>
+
+    <string-array name="ez_preacher_curl_steps">
+        <item>Koltuğu, koltuk altların pedin üst kenarına oturacak şekilde ayarla. Kıvrımlı barı omuz genişliğinde tut.</item>
+        <item>Üst kolların pede tamamen yaslansın; bileklerin düz kalsın.</item>
+        <item>Barı dirsekten bükerek kaldır ve tepede sık.</item>
+        <item>Barı yavaşça indir; altta dirseği sertçe kilitleme. Gövdeni pedden kaldırma.</item>
+    </string-array>
+
+    <string-array name="reverse_grip_ez_curl_steps">
+        <item>Kıvrımlı barı avuç içleri aşağıya bakacak şekilde omuz genişliğinde tut.</item>
+        <item>Dirseklerini gövdenin yanında sabitle; bileklerin düz kalsın.</item>
+        <item>Barı dirseklerinden bükerek kaldır.</item>
+        <item>Kontrollü şekilde indir. Bileklerini kırma ve ağırlığı savurma.</item>
+    </string-array>
+
+    <string-array name="wrist_curl_reverse_steps">
+        <item>Sehpaya otur, ön kollarını uyluklarına veya sehpaya yasla; bileklerin dizlerinin ötesinde kalsın.</item>
+        <item>Önce avuç içleri yukarı bakarken ağırlığı yalnızca bileklerini bükerek kaldır.</item>
+        <item>Ardından avuç içleri aşağı bakacak şekilde ters bilek bükmesi yap.</item>
+        <item>Hafif ağırlık ve tam hareket açıklığıyla yavaş çalış. Ön kollarını yerinden kaldırma.</item>
+    </string-array>
+
+    <string-array name="barbell_curl_steps">
+        <item>Ayakların omuz genişliğinde dik dur. Barı avuç içleri yukarı bakacak şekilde omuz genişliğinde tut.</item>
+        <item>Dirseklerini kaburgalarının yanında sabitle; karnını sık.</item>
+        <item>Barı yalnızca dirseklerden bükerek kaldır ve tepede 1 saniye sık.</item>
+        <item>Barı 2–3 saniyede indir. Gövdeni geriye yaslayıp savurma.</item>
+    </string-array>
+
+    <string-array name="cable_curl_steps">
+        <item>Makarayı en alta ayarla ve düz bar ya da halat tak. Kablodan bir adım geri çekil.</item>
+        <item>Dik dur ve dirseklerini gövdenin yanında sabitle.</item>
+        <item>Tutamacı dirseklerinden bükerek yukarı çek ve tepede sık.</item>
+        <item>Kablo gerginliğini kaybetmeden yavaşça indir. Geriye yaslanma, dirseklerini öne kaçırma.</item>
+    </string-array>
+
+    <string-array name="bayesian_curl_steps">
+        <item>Makarayı en alta ayarla, tek tutamacı al ve makineye sırtını dönerek bir adım öne çık.</item>
+        <item>Çalışan kolun gövdenin biraz arkasında kalsın; dirseğini bu konumda sabitle.</item>
+        <item>Yalnızca dirseğini bükerek tutamacı kaldır ve tepede sık.</item>
+        <item>Kolun tamamen uzanana kadar yavaşça indir. Omzunu öne alma, gövdeni döndürme.</item>
+    </string-array>
+
+    <string-array name="overhead_cable_triceps_ext_steps">
+        <item>Makarayı aşağıya ayarla ve halat tak. Kabloya sırtını dön, halatı başının arkasından tutarak bir adım öne çık.</item>
+        <item>Gövdeni hafif öne eğ, karnını sık. Dirseklerin başının yanında ve yukarı dönük kalsın.</item>
+        <item>Dirseklerini açarak halatı yukarı ve öne uzat, tepede arka kolunu sık.</item>
+        <item>Halatı yavaşça başının arkasına geri bırak. Dirseklerini yana açma, belini çukurlaştırma.</item>
+    </string-array>
+
+    <string-array name="rope_triceps_pushdown_steps">
+        <item>Makarayı en üste ayarla ve halat tak. Makineye yakın dur, gövdeni hafif öne eğ.</item>
+        <item>Dirseklerini kaburgalarının yanında kilitle; set boyunca yerinden oynamasın.</item>
+        <item>Halatı dirseklerinden açarak aşağı it, altta halatın uçlarını hafifçe ayır ve 1 saniye sık.</item>
+        <item>Ön kolların yere paralel olana kadar kontrollü dön. Omuzlarınla bastırma, gövdeni sallama.</item>
+    </string-array>
+
+    <string-array name="overhead_db_extension_steps">
+        <item>Otur veya ayakta dur; dambılı iki elinle tutup başının üstüne kaldır.</item>
+        <item>Karnını sık ve belini aşırı çukurlaştırma. Dirseklerin kulaklarına yakın kalsın.</item>
+        <item>Dirseklerini bükerek dambılı başının arkasına kontrollü indir.</item>
+        <item>Dirseklerini açarak dambılı yukarı it ve tepede sık. Dirseklerini yana açma.</item>
+    </string-array>
+
+    <string-array name="skull_crusher_steps">
+        <item>Düz sehpaya uzan, kıvrımlı barı kollar düz şekilde göğsünün üstünde tut.</item>
+        <item>Üst kollarını hafifçe başına doğru eğ ve bu açıda sabitle.</item>
+        <item>Dirseklerini bükerek barı alnının arkasına, başının tepesine doğru kontrollü indir.</item>
+        <item>Dirseklerini açarak barı yukarı it. Dirseklerini yana açma, barı düşürür gibi indirme.</item>
+    </string-array>
+
+    <string-array name="close_grip_bench_press_steps">
+        <item>Sehpaya uzan, kürek kemiklerini geriye ve aşağıya sıkıştır. Barı omuz genişliğinde veya biraz daha dar tut.</item>
+        <item>Barı raftan al ve bileklerini düz tut.</item>
+        <item>Barı göğsünün alt kısmına indir; dirseklerin gövdene yakın kalsın.</item>
+        <item>Arka kolunla yukarı it. Çok dar tutuş bileği zorlar; dirsekleri yana açma, barı boynuna indirme.</item>
+    </string-array>
+
     <string-array name="hack_squat_steps">
         <item>Sırtını ve omuzlarını mindere yasla. Ayaklarını omuz genişliğinde platforma yerleştir.</item>
         <item>Karnını sık, emniyet kilidini aç ve dizlerini ayak parmaklarınla aynı yöne yönlendir.</item>
         <item>Topuklarını kaldırmadan, belini minderden ayırmadan kontrollü biçimde alçal.</item>
         <item>Ayak tabanının tamamından kuvvet alarak yüksel. Dizlerini sertçe kilitleme ve emniyet kilidini kapat.</item>
+    </string-array>
+
+    <string-array name="leg_press_steps">
+        <item>Sırtını ve kalçanı mindere tamamen yasla. Ayaklarını platformda omuz genişliğinde yerleştir.</item>
+        <item>Karnını sık, emniyet kilidini aç ve dizlerini ayak parmaklarınla aynı yöne yönlendir.</item>
+        <item>Platformu, belin ve kalçan minderden kalkmadan inebildiğin derinliğe kadar yavaşça indir.</item>
+        <item>Topuklarından iterek platformu kaldır. Dizlerini sertçe kilitleme ve sette bitince emniyeti kapat.</item>
+    </string-array>
+
+    <string-array name="back_squat_steps">
+        <item>Barı üst sırtına, trapezlerin üstüne yerleştir. Ayakların omuz genişliğinde, parmak uçların hafif dışa dönük olsun.</item>
+        <item>Derin bir nefes al, karnını sık ve göğsünü açık tut. Belin nötr kalsın.</item>
+        <item>Kalçanı ve dizlerini birlikte bükerek çömel; dizlerin ayak parmaklarınla aynı yöne gitsin, içe çökmesin.</item>
+        <item>Tüm ayak tabanınla yeri iterek kalk. Ağır setlerde güvenlik pimleri olan bir kafeste çalış.</item>
+    </string-array>
+
+    <string-array name="goblet_squat_steps">
+        <item>Dambılı veya kettlebell’i iki elinle göğsünün önünde tut. Ayaklarını omuz genişliğinde aç.</item>
+        <item>Göğsünü dik tut, dirseklerin aşağı baksın.</item>
+        <item>Kalçanı geriye ve aşağı göndererek çömel; dizlerini hafifçe dışa it.</item>
+        <item>Topuklarından iterek kalk. Altta belinin yuvarlanmasına izin verme.</item>
+    </string-array>
+
+    <string-array name="bulgarian_split_squat_steps">
+        <item>Sehpanın önünde dur ve arka ayağının üst kısmını sehpaya koy. Ön ayağın sehpadan yeterince uzakta olsun.</item>
+        <item>Dambılları yanlarında tut, gövdeni dik ya da hafif öne eğik tut. Kalçan düz kalsın.</item>
+        <item>Arka dizini yere doğru indirerek ön bacağına çömel; ön dizin içe çökmesin.</item>
+        <item>Ön ayağının tamamıyla iterek kalk. Tekrarları tamamlayınca bacak değiştir.</item>
+    </string-array>
+
+    <string-array name="walking_lunge_steps">
+        <item>Dambılları yanlarında tut, dik dur ve karnını sık.</item>
+        <item>Öne kontrollü bir adım at; gövden dik kalsın.</item>
+        <item>Ön dizin yaklaşık 90 derece bükülene, arka dizin yere yaklaşana kadar in; arka diz yere vurmasın.</item>
+        <item>Ön ayağınla iterek kalk ve diğer bacakla adım at. Dizinin ayak parmaklarınla aynı hatta kalmasına dikkat et.</item>
+    </string-array>
+
+    <string-array name="romanian_deadlift_steps">
+        <item>Barı kalça hizasında, omuz genişliğinde tut. Dizlerini hafifçe bük ve bu açıyı sabitle.</item>
+        <item>Belini nötr tut, karnını sık. Bar set boyunca bacaklarına yakın kalsın.</item>
+        <item>Kalçanı geriye göndererek barı bacaklarından aşağı kaydır; arka bacağında gerilim hissedince dur.</item>
+        <item>Kalçanı öne iterek doğrul. Belini yuvarlama ve hareketi çömelmeye çevirme.</item>
+    </string-array>
+
+    <string-array name="deadlift_steps">
+        <item>Barın orta ayağının üstünde olacağı şekilde ayaklarını kalça genişliğinde aç. Barı dizlerinin hemen dışından tut.</item>
+        <item>Kalçanı indir, göğsünü aç ve belini nötr yap. Bar kaval kemiklerine yakın olsun; derin nefes al ve karnını sık.</item>
+        <item>Yeri iterek kalça ve dizlerini birlikte açarak kalk; kalçan omuzlarından önce yükselmesin, bar bacaklarına yakın ilerlesin.</item>
+        <item>Tepede kalçanı sık, geriye yaslanma. Barı aynı hatta kontrollü indir; belin yuvarlanıyorsa ağırlığı azalt.</item>
+    </string-array>
+
+    <string-array name="hip_thrust_steps">
+        <item>Kürek kemiklerinin alt kısmını sehpaya yasla. Barı pedle birlikte kalça kıvrımına yerleştir.</item>
+        <item>Ayaklarını kalça genişliğinde yere bas; üstte kaval kemiklerin dik olacak şekilde mesafeyi ayarla.</item>
+        <item>Topuklarından iterek kalçanı gövdenle düz bir çizgi oluşana kadar kaldır ve kalçanı 1 saniye sık.</item>
+        <item>Kalçanı kontrollü indir. Üstte belini aşırı çukurlaştırma; çenen hafifçe göğsüne dönük kalsın.</item>
+    </string-array>
+
+    <string-array name="leg_extension_steps">
+        <item>Sırt pedini, diz eklemin makinenin dönme ekseniyle aynı hizada olacak şekilde ayarla. Alt pedi ayak bileğinin üstüne yerleştir.</item>
+        <item>Tutamaçları kavra, kalçanı koltukta sabit tut.</item>
+        <item>Dizlerini açarak ağırlığı kaldır ve üstte ön bacağını 1 saniye sık; dizini sertçe kilitleme.</item>
+        <item>Ağırlığı yavaşça indir. Kalçanı koltuktan kaldırarak hız alma.</item>
+    </string-array>
+
+    <string-array name="seated_leg_curl_steps">
+        <item>Sırt pedini, dizin makinenin dönme ekseniyle hizalanacak şekilde ayarla. Uyluk pedini dizlerinin hemen üstüne indir.</item>
+        <item>Alt pedi ayak bileğinin arkasına yerleştir ve tutamaçları kavra.</item>
+        <item>Dizlerini bükerek pedi aşağı ve geriye çek, sonda arka bacağını sık.</item>
+        <item>Yavaşça geri bırak; ağırlığı aniden bırakma, kalçan koltuktan kalkmasın.</item>
+    </string-array>
+
+    <string-array name="lying_leg_curl_steps">
+        <item>Makineye yüzüstü uzan; dizlerin pedin kenarının hemen dışında, ped ayak bileğinin arkasında olsun.</item>
+        <item>Kalçanı pede bastır ve tutamaçları kavra.</item>
+        <item>Dizlerini bükerek pedi kalçana doğru çek ve üstte sık.</item>
+        <item>Pedi yavaşça indir. Kalçanı pedden kaldırma; iniş kaldırıştan daha yavaş olsun.</item>
+    </string-array>
+
+    <string-array name="hip_adduction_steps">
+        <item>Makinenin açıklığını rahat bir gerilme hissedeceğin genişliğe ayarla. Otur ve pedleri dizlerinin içine yerleştir.</item>
+        <item>Sırtını yasla, tutamaçları kavra ve gövdeni dik tut.</item>
+        <item>Bacaklarını birbirine doğru kapat ve sonda kısa bir an sık.</item>
+        <item>Bacaklarını yavaşça aç. Pedlerin çarpmasına izin verme, gövdeni öne eğme.</item>
+    </string-array>
+
+    <string-array name="hip_abduction_steps">
+        <item>Otur ve pedleri dizlerinin dış tarafına yerleştir. Sırtını yasla.</item>
+        <item>Tutamaçları kavra, kalçanı koltuğa sabitle.</item>
+        <item>Bacaklarını dışa doğru aç ve sonda kalçanın yan tarafını kısa bir an sık.</item>
+        <item>Bacaklarını kontrollü kapat. Gövdeni sallayarak itme.</item>
+    </string-array>
+
+    <string-array name="standing_calf_raise_steps">
+        <item>Omuzlarını pedlerin altına yerleştir. Ayak uçlarını basamağa koy, topukların boşta kalsın.</item>
+        <item>Dizlerini hafif bükülü tut ve kilitleme.</item>
+        <item>Topuklarını basamağın altına doğru yavaşça indir ve altta 1 saniye gerilmede bekle.</item>
+        <item>Parmak uçlarında olabildiğince yükselip üstte sık. Hızla sektirerek tekrar yapma.</item>
+    </string-array>
+
+    <string-array name="seated_calf_raise_steps">
+        <item>Koltuğa otur, dizlerini pedin altına yerleştir ve ayak uçlarını basamağa koy.</item>
+        <item>Dizlerin bükülü kalsın; bu pozisyon baldırın derin kasını daha çok çalıştırır.</item>
+        <item>Topuklarını yavaşça aşağı indir ve altta kısa bir an gerilmede bekle.</item>
+        <item>Parmak uçlarında yükselip üstte sık. Tam hareket açıklığıyla ve kontrollü tempoyla çalış.</item>
+    </string-array>
+
+    <string-array name="cable_crunch_steps">
+        <item>Makarayı en üste ayarla ve halat tak. Makineye dönük diz çök, halatı başının iki yanında tut.</item>
+        <item>Kalçanı topuklarının üstünde sabit tut; kalça açın set boyunca değişmesin.</item>
+        <item>Karnını büzerek kaburgalarını kalçana doğru yuvarla; dirseklerini uyluklarına doğru getir.</item>
+        <item>Kontrollü şekilde yukarı aç. Hareketi kalçadan eğilerek veya kollarınla çekerek yapma.</item>
+    </string-array>
+
+    <string-array name="reverse_crunch_steps">
+        <item>Sırtüstü uzan, ellerini yanlarına veya başının arkasındaki bir tutamağa koy. Dizlerini 90 derece bük.</item>
+        <item>Belini yere yakın tut ve karnını sık.</item>
+        <item>Karnınla kalçanı yerden hafifçe kaldırarak dizlerini göğsüne doğru getir.</item>
+        <item>Kalçanı yavaşça yere indir. Bacaklarını savurarak momentumla kaldırma.</item>
+    </string-array>
+
+    <string-array name="hanging_knee_raise_steps">
+        <item>Barı omuz genişliğinde tut ve tamamen asıl. Omuzlarını hafifçe aşağı çekip sabitle.</item>
+        <item>Sallanmayı durdur ve karnını sık.</item>
+        <item>Kalçanı hafifçe yuvarlayarak dizlerini göğsüne doğru çek.</item>
+        <item>Bacaklarını kontrollü indir. Gövdeni sallayarak hız kazanma; kavrayış zorlanıyorsa kol askısı kullan.</item>
+    </string-array>
+
+    <string-array name="ab_wheel_steps">
+        <item>Dizlerinin üstüne çök, tekerleği omuzlarının altında iki elinle tut.</item>
+        <item>Kalçanı ve karnını sık, belini hafif yuvarlak ve sabit tut.</item>
+        <item>Tekerleği belin çökmeden kontrol edebildiğin kadar öne yuvarla.</item>
+        <item>Karnınla çekerek başlangıca dön. Belin sarkmaya başlarsa mesafeyi kısalt.</item>
+    </string-array>
+
+    <string-array name="pallof_press_steps">
+        <item>Makarayı göğüs hizasına ayarla. Kabloya yan dön, tutamacı iki elinle göğsünün önünde tut.</item>
+        <item>Kablodan bir adım uzaklaş, ayaklarını omuz genişliğinde aç ve karnını sık.</item>
+        <item>Tutamacı göğsünden dümdüz öne it ve gövdenin kabloya doğru dönmesine direnerek 1–2 saniye bekle.</item>
+        <item>Tutamacı yavaşça göğsüne geri getir. Kalçanı ve omuzlarını kabloya dönük bırakma; iki tarafı da çalış.</item>
+    </string-array>
+
+    <string-array name="side_plank_steps">
+        <item>Yan yat, dirseğini omzunun tam altına koy ve ayaklarını üst üste ya da biri önde olacak şekilde yerleştir.</item>
+        <item>Kalçanı kaldırarak başından ayaklarına kadar düz bir çizgi oluştur.</item>
+        <item>Karnını ve kalçanı sık; kalçanın düşmesine veya geriye kaçmasına izin verme.</item>
+        <item>Hedef süre boyunca nefes alarak bekle, sonra taraf değiştir. Zorlanırsan alttaki dizini yere koy.</item>
     </string-array>
 </resources>

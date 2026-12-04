@@ -35,6 +35,7 @@ Gimmer is an Android app for hypertrophy training. Choose Turkish or English sep
 
 - Open an exercise to prefill the weight and reps from your last logged set for that exercise. Use the large plus and minus buttons to adjust weight in 2.5 kg steps and reps one at a time.
 - Log warm-up and working sets separately. Record reps in reserve (RIR) and add a note to any set.
+- The built-in routine is a 4-day **upper/lower** split: Upper A on Monday, Lower A on Tuesday, Upper B on Thursday, and Lower B on Friday. Each day has 6–7 exercises and takes about 60 minutes. Each exercise's info sheet includes short how-to steps.
 - In the built-in routine, saving the first working set of an **A1/A2 pair** opens the partner exercise. After A2, the timer uses the longer rest duration in the pair. Individual compound lifts use **180 seconds** and isolation exercises use **90 seconds**. You can also start a timer manually.
 - See which plates to load on each side of a standard **20 kg bar**. If the exact target is unavailable, the calculator shows the closest load at or below it.
 
@@ -49,8 +50,9 @@ Gimmer is an Android app for hypertrophy training. Choose Turkish or English sep
 
 | Task | How to do it |
 | --- | --- |
-| **Edit your workout routine** | Copy the current routine as JSON under **Ayarlar → Antrenman programı** (Settings → Workout Routine). Import the edited JSON, preview the training days, and confirm. The new routine replaces the active one and preserves your set history. [JSON format and example](docs/program-json.en.md) |
-| **Download your records** | Open **Ayarlar → Veri aktarımı → JSON dosyasını indir** (Settings → Data Export → Download JSON File) to save a copy of your workout, nutrition, body weight, and sleep records, along with your custom routine. |
+| **Edit the routine in the app** | Open the editor from **Ayarlar → Antrenman programı → Programı düzenle** (Settings → Workout Routine → Edit Routine) or with the pencil icon on the workout screen. Add, remove, rename, and reorder days. Add, remove, or replace exercises, change set and rep targets, and create or split A1/A2 pairs. Create a custom exercise for anything missing from the catalog. When you save, the app asks whether to move the history of a replaced exercise or a renamed day to the new name. |
+| **Replace the routine with JSON** | Copy the current routine as JSON under **Ayarlar → Antrenman programı** (Settings → Workout Routine), or save it as a `.json` file with **Programı dosyaya kaydet** (Save Routine to File). Import the edited JSON by pasting it or with **Dosyadan aç** (Open From File), preview the training days, and confirm. The new routine replaces the active one and preserves your set history. [JSON format and example](docs/program-json.en.md) |
+| **Download your records** | Open **Ayarlar → Veri aktarımı → JSON dosyasını indir** (Settings → Data Export → Download JSON File) to save a copy of your workout, nutrition, body weight, and sleep records, along with your custom routine. **JSON dosyasından geri yükle** (Restore From JSON File) adds the records from that file that are missing in the app and never deletes existing records. |
 | **Back up to Drive or restore a backup** | Open **Ayarlar → Bulut yedeği** (Settings → Cloud Backup) to back up manually or choose an interval of 1 hour, 6 hours, 24 hours, or 7 days. Android runs scheduled work when background conditions allow. You can restore from any of the five most recent versions for each installation. [Drive setup guide](PREMIUM_SETUP.en.md) |
 
 Workout, meal, and measurement records are stored on your device. Product lookup and Drive backups require an internet connection.

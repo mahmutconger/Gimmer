@@ -51,10 +51,29 @@ class WorkoutRepository(private val context: Context,
         condition.requireValid()
         conditionDao.upsert(condition)
     }
-    suspend fun replaceRoutine(days: List<WorkoutDay>) {
+    suspend fun replaceRoutine(days: List<WorkoutDay>, history: RoutineHistoryChanges = RoutineHistoryChanges()) {
         val document = withContext(Dispatchers.Default) { RoutineCodec.toJson(days).also { RoutineCodec.decode(it) } }
-        routineDao.replace(WorkoutRoutine(json = document.toString()))
+        database.withTransaction {
+            // Exercise moves use the old day names, so they run before the days are renamed.
+            for (move in history.exercises) {
+                dao.moveExerciseHistory(move.dayName, move.from.id, move.from.name, move.to.id, move.to.name,
+                    move.to.muscleGroup, move.to.isCompound)
+            }
+            // Two passes let days swap names (Pazartesi <-> Salı) without merging their logs.
+            val renames = history.days.filter { it.from != it.to }
+            renames.forEachIndexed { index, rename -> dao.renameDayHistory(rename.from, "$RENAME_MARKER$index") }
+            renames.forEachIndexed { index, rename -> dao.renameDayHistory("$RENAME_MARKER$index", rename.to) }
+            routineDao.replace(WorkoutRoutine(json = document.toString()))
+        }
     }
+
+    /** Keeps only the history changes that would actually relabel logs, with how many logs each one affects. */
+    suspend fun historyWithLogs(changes: RoutineHistoryChanges): List<Pair<HistoryChange, Int>> =
+        withContext(Dispatchers.IO) {
+            val exercises = changes.exercises.map { it to dao.countExerciseHistory(it.dayName, it.from.id, it.from.name) }
+            val days = changes.days.map { it to dao.countDayHistory(it.from) }
+            (exercises + days).filter { (_, count) -> count > 0 }
+        }
 
     private suspend fun snapshot(): BackupSnapshot = database.withTransaction {
         database.readSnapshot()
@@ -187,6 +206,7 @@ class WorkoutRepository(private val context: Context,
     }
 
     companion object {
+        private const val RENAME_MARKER = "\uE000gimmer-day-rename-"
         const val MAX_BACKUP_BYTES = 10 * 1024 * 1024
         const val MAX_DRIVE_BACKUP_BYTES = 256L * 1024 * 1024
     }

@@ -23,12 +23,7 @@ fun ExerciseInfoSheet(exercise: Exercise, onDismiss: () -> Unit) {
                 color = MaterialTheme.colorScheme.primary)
             Text(exercise.localizedName(LocalExerciseLanguage.current), style = MaterialTheme.typography.headlineSmall)
             val context = exerciseContext()
-            val instructions = when (exercise.id) {
-                "machine_chest_press" -> R.array.machine_chest_press_steps
-                "lat_pulldown" -> R.array.lat_pulldown_steps
-                "hack_squat" -> R.array.hack_squat_steps
-                else -> null
-            }
+            val instructions = exerciseSteps[exercise.id]
             val steps = instructions?.let { context.resources.getStringArray(it) }.orEmpty()
             if (steps.isEmpty()) Text(context.getString(R.string.no_exercise_steps))
             else {

@@ -71,9 +71,10 @@ private fun HistoryFilters(viewModel: WorkoutViewModel) {
     val filter by viewModel.filter.collectAsStateWithLifecycle()
     val days by viewModel.days.collectAsStateWithLifecycle()
     var showFilters by rememberSaveable { mutableStateOf(false) }
-    val dayOptions = remember(days) { listOf("") + (days.orEmpty() + WorkoutCatalog.days).map { it.name }.distinct() }
+    val dayOptions = remember(days) { listOf("") + (days.orEmpty() + WorkoutCatalog.days + WorkoutCatalog.legacyDays).map { it.name }.distinct() }
     val muscleOptions = remember(days) {
-        listOf("") + (days.orEmpty() + WorkoutCatalog.days).flatMap { it.exercises }.map { it.muscleGroup }.distinct()
+        listOf("") + (days.orEmpty().flatMap { it.exercises } + WorkoutCatalog.exercisesById.values)
+            .map { it.muscleGroup }.distinct()
     }
     val appliedFilters = listOf(filter.day.isNotEmpty(), filter.muscle.isNotEmpty(), filter.includeWarmups).count { it }
 

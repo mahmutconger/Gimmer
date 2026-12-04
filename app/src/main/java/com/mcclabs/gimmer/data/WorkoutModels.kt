@@ -63,7 +63,82 @@ data class WorkoutLog(
 )
 
 object WorkoutCatalog {
+    /**
+     * Default four-day upper/lower program: each muscle is trained twice a week in about an hour.
+     * A1/A2 pairs alternate muscles that do not overlap, so rest periods can be shared.
+     */
     val days = listOf(
+        WorkoutDay(
+            id = "monday",
+            name = "Pazartesi",
+            programName = "Üst A",
+            exercises = listOf(
+                planned("machine_chest_press", 3, "6-10"),
+                planned("lat_pulldown", 3, "8-12"),
+                planned("incline_db_press", 3, "8-12"),
+                planned("seated_cable_row", 3, "8-12"),
+                planned("db_lateral_raise", 3, "12-15"),
+                planned("incline_db_curl", 3, "10-15"),
+                planned("overhead_cable_triceps_ext", 3, "10-15"),
+            ),
+        ).withPairs(
+            "machine_chest_press" to "lat_pulldown",
+            "incline_db_press" to "seated_cable_row",
+            "db_lateral_raise" to "incline_db_curl",
+        ),
+        WorkoutDay(
+            id = "tuesday",
+            name = "Salı",
+            programName = "Alt A",
+            exercises = listOf(
+                planned("hack_squat", 3, "6-10"),
+                planned("romanian_deadlift", 3, "6-10"),
+                planned("leg_extension", 3, "10-15"),
+                planned("seated_leg_curl", 3, "10-15"),
+                planned("standing_calf_raise", 3, "8-12"),
+                planned("cable_crunch", 3, "10-15"),
+            ),
+        ).withPairs(
+            "leg_extension" to "seated_leg_curl",
+            "standing_calf_raise" to "cable_crunch",
+        ),
+        WorkoutDay(
+            id = "thursday",
+            name = "Perşembe",
+            programName = "Üst B",
+            exercises = listOf(
+                planned("incline_smith_press", 3, "6-10"),
+                planned("assisted_pull_up", 3, "6-10"),
+                planned("seated_db_shoulder_press", 3, "8-12"),
+                planned("chest_supported_row", 3, "8-12"),
+                planned("reverse_pec_deck", 3, "12-15"),
+                planned("ez_preacher_curl", 3, "8-12"),
+                planned("rope_triceps_pushdown", 3, "10-15"),
+            ),
+        ).withPairs(
+            "incline_smith_press" to "assisted_pull_up",
+            "seated_db_shoulder_press" to "chest_supported_row",
+            "reverse_pec_deck" to "ez_preacher_curl",
+        ),
+        WorkoutDay(
+            id = "friday",
+            name = "Cuma",
+            programName = "Alt B",
+            exercises = listOf(
+                planned("leg_press", 3, "8-12"),
+                planned("hip_thrust", 3, "8-12"),
+                planned("bulgarian_split_squat", 3, "8-12"),
+                planned("lying_leg_curl", 3, "10-15"),
+                planned("hanging_knee_raise", 3, "10-15"),
+                planned("seated_calf_raise", 3, "10-15"),
+            ),
+        ).withPairs(
+            "lying_leg_curl" to "hanging_knee_raise",
+        ),
+    )
+
+    /** The original five-day program. Database migrations rely on its day and exercise names; do not change it. */
+    internal val legacyDays = listOf(
         WorkoutDay(
             id = "monday",
             name = "Pazartesi",
@@ -161,8 +236,12 @@ object WorkoutCatalog {
         ),
     )
 
-    val exercisesById = days.flatMap { it.exercises }.associateBy { it.id }
+    /** Every known exercise with default targets, including ones that no program uses. */
+    val exercisesById: Map<String, Exercise> =
+        ExerciseLibrary.definitions.associate { it.id to it.toExercise() }
     val exercisesByName = exercisesById.values.associateBy { it.name }
 
     fun displayName(name: String): String = exercisesByName[name]?.displayName ?: name
+
+    private fun planned(id: String, sets: Int, reps: String) = ExerciseLibrary.byId.getValue(id).toExercise(sets, reps)
 }

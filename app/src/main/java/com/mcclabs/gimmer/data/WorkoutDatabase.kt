@@ -39,7 +39,7 @@ abstract class WorkoutDatabase : RoomDatabase() {
                 db.execSQL("ALTER TABLE workout_logs ADD COLUMN muscleGroup TEXT NOT NULL DEFAULT 'Diğer'")
                 db.execSQL("ALTER TABLE workout_logs ADD COLUMN dayName TEXT NOT NULL DEFAULT ''")
                 db.execSQL("ALTER TABLE workout_logs ADD COLUMN note TEXT")
-                WorkoutCatalog.days.forEach { day ->
+                WorkoutCatalog.legacyDays.forEach { day ->
                     day.exercises.forEach { exercise ->
                         db.execSQL(
                             "UPDATE workout_logs SET muscleGroup = ?, dayName = ? WHERE exerciseName = ?",
@@ -79,7 +79,7 @@ abstract class WorkoutDatabase : RoomDatabase() {
                 db.execSQL("ALTER TABLE workout_logs ADD COLUMN exerciseId TEXT")
                 db.execSQL("ALTER TABLE workout_logs ADD COLUMN isCompound INTEGER NOT NULL DEFAULT 0")
                 db.execSQL("CREATE INDEX index_workout_logs_exerciseId_dateTimestamp ON workout_logs(exerciseId, dateTimestamp)")
-                WorkoutCatalog.exercisesById.values.forEach { exercise ->
+                WorkoutCatalog.legacyDays.flatMap { it.exercises }.forEach { exercise ->
                     db.execSQL(
                         "UPDATE workout_logs SET exerciseId = ?, isCompound = ? WHERE exerciseName = ?",
                         arrayOf<Any>(exercise.id, if (exercise.isCompound) 1 else 0, exercise.name),

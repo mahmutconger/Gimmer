@@ -6,6 +6,76 @@
         <item>Inhale and return slowly to the starting position. Keep your shoulders from rolling forward.</item>
     </string-array>
 
+    <string-array name="incline_db_press_steps">
+        <item>Set the bench to a 15–30 degree incline. Kick the dumbbells up from your knees to above your chest.</item>
+        <item>Pin your shoulder blades back and down and plant your feet. A steeper bench shifts the work to the front delts.</item>
+        <item>Lower the dumbbells slowly beside your upper chest, with your elbows about 45 degrees from your torso.</item>
+        <item>Exhale and press up. Don’t clank the dumbbells together at the top or lift your shoulders off the bench.</item>
+    </string-array>
+
+    <string-array name="incline_smith_press_steps">
+        <item>Set an incline bench to 15–30 degrees and position it so the bar lands on your upper chest.</item>
+        <item>Grip the bar a little wider than shoulder width. Pin your shoulder blades back and down.</item>
+        <item>Unrack and lower the bar with control to just below your collarbone. Don’t flare your elbows to 90 degrees.</item>
+        <item>Press up without bouncing off your chest. When the set ends, twist the bar back onto the hooks.</item>
+    </string-array>
+
+    <string-array name="barbell_bench_press_steps">
+        <item>Lie on the bench with your eyes under the bar. Plant your feet and squeeze your shoulder blades back and down.</item>
+        <item>Take a grip a little wider than your shoulders with your thumbs wrapped around the bar, then unrack it.</item>
+        <item>Lower the bar with control to your mid-lower chest, with your elbows about 45–70 degrees from your torso.</item>
+        <item>Press up without bouncing the bar or lifting your hips. Use a spotter or safety pins for heavy sets.</item>
+    </string-array>
+
+    <string-array name="db_bench_press_steps">
+        <item>Kick the dumbbells up from your knees and lie back on a flat bench. Plant your feet.</item>
+        <item>Pin your shoulder blades back and down. Palms face forward or slightly in, wrists stay straight.</item>
+        <item>Lower the dumbbells slowly beside your chest, with your elbows 30–60 degrees from your torso.</item>
+        <item>Exhale and press up. Don’t clank the dumbbells at the top or drop the lowering phase.</item>
+    </string-array>
+
+    <string-array name="assisted_dip_steps">
+        <item>Pick the assistance weight, kneel on the pad, and grip the parallel bars firmly.</item>
+        <item>Push your shoulders down, away from your ears. Lean slightly forward for more chest, stay upright for more triceps.</item>
+        <item>Bend your elbows and lower with control only as deep as your shoulders stay comfortable. Don’t let them roll forward.</item>
+        <item>Push through your palms to rise. If your shoulder pinches, shorten the range.</item>
+    </string-array>
+
+    <string-array name="push_up_steps">
+        <item>Place your hands a little wider than your shoulders. Form a straight line from head to heels.</item>
+        <item>Brace your abs and glutes so your lower back doesn’t sag. Keep your neck neutral and look at the floor.</item>
+        <item>Lower until your chest is close to the floor, with your elbows 30–45 degrees from your torso.</item>
+        <item>Push the floor away to rise. Put your hands on a bench to make it easier, or raise your feet to make it harder.</item>
+    </string-array>
+
+    <string-array name="high_to_low_cable_fly_steps">
+        <item>Set the pulleys above shoulder height. Grab the handles and stand in a staggered stance.</item>
+        <item>Open your chest and keep your shoulders back. Bend your elbows slightly and keep that angle for the whole set.</item>
+        <item>Sweep your arms down and forward in an arc to meet at lower-chest height, then squeeze for a second.</item>
+        <item>Open back up slowly. Don’t swing your torso or turn the movement into a press.</item>
+    </string-array>
+
+    <string-array name="low_to_high_cable_fly_steps">
+        <item>Set the pulleys at the bottom. Grab the handles and stand in a staggered stance.</item>
+        <item>Open your chest and set your shoulder blades. Keep a slight bend in your elbows.</item>
+        <item>Raise your arms up and in to meet at upper-chest height, then squeeze briefly.</item>
+        <item>Lower with control. Don’t shrug toward your ears or bend your elbows more as you tire.</item>
+    </string-array>
+
+    <string-array name="cable_fly_steps">
+        <item>Set the pulleys at chest height. Grab the handles and step forward into a stable stance.</item>
+        <item>Open your chest and keep your shoulders back and down. Keep a slight bend in your elbows.</item>
+        <item>Bring your hands together in front of you as if hugging a tree, and squeeze your chest for a second.</item>
+        <item>Open slowly until you feel a stretch in your chest. Don’t swing your body or go too heavy.</item>
+    </string-array>
+
+    <string-array name="pec_deck_steps">
+        <item>Set the seat so the handles or pads are at chest height. Keep your back flat against the pad.</item>
+        <item>Open your chest and keep your shoulders back. Keep a slight bend in your elbows.</item>
+        <item>Bring your arms together in front and squeeze your chest briefly.</item>
+        <item>Open back with control. Don’t let your shoulders roll forward or your elbows rise above shoulder height.</item>
+    </string-array>
+
     <string-array name="lat_pulldown_steps">
         <item>Secure the thigh pad and grip the bar a little wider than shoulder width.</item>
         <item>Lift your chest, lean back slightly, and keep that torso angle.</item>
@@ -13,10 +83,395 @@
         <item>Let the bar rise slowly without swinging your torso. Stop if you feel shoulder pain.</item>
     </string-array>
 
+    <string-array name="close_grip_lat_pulldown_steps">
+        <item>Secure the thigh pad and take the narrow, neutral-grip handle.</item>
+        <item>Lift your chest and lean back slightly. Start each rep by pulling your shoulders down.</item>
+        <item>Keep your elbows close and drive them toward your hips, bringing the handle to your upper chest. Squeeze your back.</item>
+        <item>Let your arms extend fully overhead under control. Don’t rock your torso to pull.</item>
+    </string-array>
+
+    <string-array name="assisted_pull_up_steps">
+        <item>Pick the assistance weight, kneel on the pad, and grip the bar a little wider than your shoulders.</item>
+        <item>From a dead hang, first pull your shoulders down, then drive your elbows down and back to rise.</item>
+        <item>Rise until your chest nears the bar. Don’t crane your neck or overarch your lower back.</item>
+        <item>Lower under control to straight arms. Reduce the assistance as you get stronger.</item>
+    </string-array>
+
+    <string-array name="pull_up_steps">
+        <item>Grip the bar a little wider than shoulder width with palms facing away. Brace your abs and keep your legs still.</item>
+        <item>From a dead hang, first pull your shoulders down, then drive your elbows down and back to rise.</item>
+        <item>Rise until your chest nears the bar. Don’t swing or kick for momentum.</item>
+        <item>Lower slowly to straight arms. Use an assisted machine or a band if you can’t reach your target reps.</item>
+    </string-array>
+
+    <string-array name="chin_up_steps">
+        <item>Grip the bar shoulder-width apart with palms facing you. Brace your abs.</item>
+        <item>First pull your shoulders down, then drive your elbows forward and down to rise.</item>
+        <item>Pull until your chin clears the bar. Keep your torso upright without arching your lower back.</item>
+        <item>Lower with control to straight arms. Avoid half reps.</item>
+    </string-array>
+
+    <string-array name="seated_cable_row_steps">
+        <item>Put your feet on the platform with a slight knee bend. Grab the handle and sit tall.</item>
+        <item>Keep your chest up and your lower back neutral. Start the pull by drawing your shoulder blades back.</item>
+        <item>Row the handle to your stomach, driving your elbows back close to your body. Squeeze for a second at the end.</item>
+        <item>Extend your arms and let your shoulder blades glide forward slowly. Don’t rock your torso back and forth.</item>
+    </string-array>
+
+    <string-array name="single_arm_cable_row_steps">
+        <item>Set the pulley at chest height, take a single handle, and step back from the stack.</item>
+        <item>Open your chest and keep your hips and torso square to the cable.</item>
+        <item>Draw your shoulder blade back first, then pull your elbow toward your hip.</item>
+        <item>Reach forward slowly to return. Don’t twist your torso to pull, and match reps on both sides.</item>
+    </string-array>
+
+    <string-array name="chest_supported_row_steps">
+        <item>Set the chest pad so you can reach the handles with your arms fully extended.</item>
+        <item>Rest your chest on the pad and keep it there for the whole set. This takes load off your lower back.</item>
+        <item>Draw your shoulder blades back and pull your elbows back. Squeeze your back briefly at the end.</item>
+        <item>Extend your arms slowly to return. Don’t peel your chest off the pad to move the weight.</item>
+    </string-array>
+
+    <string-array name="machine_row_steps">
+        <item>Set the seat so the handles line up with your mid-chest. Rest your chest against the support.</item>
+        <item>Grip the handles and keep your shoulders down.</item>
+        <item>Squeeze your shoulder blades back as you pull the handles toward your body.</item>
+        <item>Return the weight under control. Don’t yank the handles or let the stack slam.</item>
+    </string-array>
+
+    <string-array name="one_arm_db_row_steps">
+        <item>Put one hand and the same-side knee on a bench. Keep your back flat and close to parallel with the floor.</item>
+        <item>Hold the dumbbell in the other hand with your arm hanging under your shoulder. Brace your abs.</item>
+        <item>Row the dumbbell toward your hip, keeping your elbow close. Squeeze your shoulder blade at the top.</item>
+        <item>Lower the dumbbell slowly. Don’t twist your torso to lift it, and match reps on the other side.</item>
+    </string-array>
+
+    <string-array name="barbell_row_steps">
+        <item>Grip the bar shoulder-width apart. Hinge at the hips to lean 30–45 degrees forward with soft knees.</item>
+        <item>Keep your lower back neutral and brace your abs. The bar starts hanging just below your knees.</item>
+        <item>Draw your shoulder blades back and row the bar to your stomach. Squeeze your back at the top.</item>
+        <item>Lower the bar with control. Don’t round your back or stand up to cheat the weight.</item>
+    </string-array>
+
+    <string-array name="straight_arm_pulldown_steps">
+        <item>Set the pulley at the top with a straight bar or rope. Step back and hinge slightly at the hips.</item>
+        <item>Lock a slight bend into your elbows and keep it for the whole set.</item>
+        <item>Sweep the bar down toward your hips without bending your arms, and squeeze your lats.</item>
+        <item>Raise your arms slowly back to eye level. Don’t turn it into a triceps pushdown.</item>
+    </string-array>
+
+    <string-array name="db_shrug_steps">
+        <item>Hold the dumbbells at your sides, stand tall, and let your arms hang.</item>
+        <item>Lift your shoulders straight up toward your ears. Don’t roll them.</item>
+        <item>Hold for a second at the top and squeeze your upper traps.</item>
+        <item>Lower your shoulders all the way down. Don’t bend your arms or push your head forward.</item>
+    </string-array>
+
+    <string-array name="seated_db_shoulder_press_steps">
+        <item>Set the bench upright or nearly upright. Bring the dumbbells to shoulder height and keep your back on the pad.</item>
+        <item>Hold your elbows slightly in front of your body (30–45 degrees), not straight out. Brace your abs and don’t overarch.</item>
+        <item>Press the dumbbells up so they come close at the top without clanking.</item>
+        <item>Lower slowly back to shoulder height. Don’t shrug toward your ears.</item>
+    </string-array>
+
+    <string-array name="machine_shoulder_press_steps">
+        <item>Set the seat so the handles start at shoulder height. Keep your back flat against the pad.</item>
+        <item>Grip the handles and set your shoulder blades back and down.</item>
+        <item>Press the handles up without snapping your elbows into lockout.</item>
+        <item>Lower under control to shoulder height. Don’t shrug, and don’t overload the machine.</item>
+    </string-array>
+
+    <string-array name="arnold_press_steps">
+        <item>Sit on a bench holding the dumbbells in front of your chest with palms facing you.</item>
+        <item>Start with your elbows close to your body. Brace your abs and keep your back on the pad.</item>
+        <item>Rotate your palms outward as you press up, so they face forward at the top.</item>
+        <item>Reverse the rotation on the way down. Don’t swing the weight or drive with your lower back.</item>
+    </string-array>
+
+    <string-array name="overhead_press_steps">
+        <item>Grip the bar a little wider than your shoulders and start at shoulder height. Stand with feet hip-width apart.</item>
+        <item>Squeeze your glutes and abs and keep your ribs down. Don’t lean back.</item>
+        <item>Press the bar straight up. As it passes your head, move your head slightly forward so the bar stays over your body.</item>
+        <item>Lower the bar with control to shoulder height. Don’t let it drift away from your body.</item>
+    </string-array>
+
+    <string-array name="db_lateral_raise_steps">
+        <item>Hold the dumbbells at your sides with a slight bend in your elbows. Stand tall and brace your abs.</item>
+        <item>Raise your arms out about 30 degrees in front of your body rather than straight to the side; it’s easier on the shoulder.</item>
+        <item>Lift to shoulder height and pause briefly.</item>
+        <item>Lower the dumbbells slowly. Don’t swing the weight or shrug toward your ears.</item>
+    </string-array>
+
+    <string-array name="cable_lateral_raise_steps">
+        <item>Set the pulley at the bottom. Take the cable with the far hand and stand beside the machine.</item>
+        <item>Hold the machine with your free hand and keep your torso upright and still. Keep a slight bend in your elbow.</item>
+        <item>Raise your arm out to the side and slightly forward to shoulder height, then pause briefly.</item>
+        <item>Lower slowly, keeping tension on the cable at the bottom. Don’t lean away to lift.</item>
+    </string-array>
+
+    <string-array name="face_pull_steps">
+        <item>Set the pulley at face height with a rope. Grip it palms down and step back.</item>
+        <item>Stand tall and brace your abs. Don’t poke your neck forward.</item>
+        <item>Pull the rope toward your face with high, flared elbows, rotating your hands out beside your ears at the end.</item>
+        <item>Reach forward slowly to return. Don’t pull to your chest or let your elbows drop.</item>
+    </string-array>
+
+    <string-array name="reverse_pec_deck_steps">
+        <item>Sit facing the machine with your chest against the pad. Hold the handles at shoulder height.</item>
+        <item>Bend your elbows slightly and keep your shoulders down.</item>
+        <item>Open your arms back in a wide arc, focusing on your rear delts.</item>
+        <item>Return to the start with control. Don’t swing the weight or go too heavy.</item>
+    </string-array>
+
+    <string-array name="rear_delt_fly_steps">
+        <item>Bend your knees slightly and hinge forward at the hips, or lie chest-down on an incline bench.</item>
+        <item>Let the dumbbells hang under your shoulders. Keep a slight elbow bend and a flat back.</item>
+        <item>Raise your arms out to the sides up to shoulder height and pause briefly.</item>
+        <item>Lower slowly. Don’t lift your torso or swing the weight to cheat.</item>
+    </string-array>
+
+    <string-array name="incline_db_curl_steps">
+        <item>Set the bench to a 45–60 degree incline. Sit with your back flat and let your arms hang from your shoulders.</item>
+        <item>Keep your elbows slightly behind your body and don’t let your shoulders move forward during the set.</item>
+        <item>Curl the dumbbells up with your palms facing up and squeeze your biceps at the top.</item>
+        <item>Lower slowly until your arms are straight. Don’t relax and bounce at the bottom.</item>
+    </string-array>
+
+    <string-array name="hammer_curl_steps">
+        <item>Hold the dumbbells at your sides with palms facing each other. Stand tall and brace your abs.</item>
+        <item>Pin your elbows at your sides.</item>
+        <item>Curl the dumbbells toward your shoulders without rotating your wrists.</item>
+        <item>Lower with control. Don’t swing your body or let your elbows drift forward.</item>
+    </string-array>
+
+    <string-array name="ez_preacher_curl_steps">
+        <item>Set the seat so your armpits sit on the top edge of the pad. Hold the EZ bar about shoulder-width apart.</item>
+        <item>Rest your upper arms fully on the pad and keep your wrists straight.</item>
+        <item>Curl the bar by bending only at the elbows, then squeeze at the top.</item>
+        <item>Lower slowly without snapping your elbows straight at the bottom. Don’t lift your body off the pad.</item>
+    </string-array>
+
+    <string-array name="reverse_grip_ez_curl_steps">
+        <item>Hold the EZ bar palms down at about shoulder width.</item>
+        <item>Pin your elbows at your sides and keep your wrists straight.</item>
+        <item>Curl the bar by bending at the elbows.</item>
+        <item>Lower with control. Don’t bend your wrists or swing the weight.</item>
+    </string-array>
+
+    <string-array name="wrist_curl_reverse_steps">
+        <item>Sit on a bench and rest your forearms on your thighs or the bench, with your wrists past your knees.</item>
+        <item>First, palms up, lift the weight by bending only your wrists.</item>
+        <item>Then switch to palms down for the reverse wrist curl.</item>
+        <item>Use a light weight and a full range, moving slowly. Keep your forearms on their support.</item>
+    </string-array>
+
+    <string-array name="barbell_curl_steps">
+        <item>Stand with your feet shoulder-width apart. Hold the bar palms up at shoulder width.</item>
+        <item>Pin your elbows by your ribs and brace your abs.</item>
+        <item>Curl the bar by bending only at the elbows and squeeze for a second at the top.</item>
+        <item>Lower the bar over 2–3 seconds. Don’t lean back and swing.</item>
+    </string-array>
+
+    <string-array name="cable_curl_steps">
+        <item>Set the pulley at the bottom with a straight bar or rope. Step back from the stack.</item>
+        <item>Stand tall and pin your elbows at your sides.</item>
+        <item>Curl the handle up by bending at the elbows and squeeze at the top.</item>
+        <item>Lower slowly without losing cable tension. Don’t lean back or let your elbows drift forward.</item>
+    </string-array>
+
+    <string-array name="bayesian_curl_steps">
+        <item>Set the pulley at the bottom, take a single handle, and step forward facing away from the machine.</item>
+        <item>Let your working arm sit slightly behind your body and fix your elbow there.</item>
+        <item>Curl the handle by bending only your elbow and squeeze at the top.</item>
+        <item>Lower slowly until your arm is straight. Don’t move your shoulder forward or twist your torso.</item>
+    </string-array>
+
+    <string-array name="overhead_cable_triceps_ext_steps">
+        <item>Set the pulley low with a rope. Face away, hold the rope behind your head, and step forward.</item>
+        <item>Lean slightly forward and brace your abs. Keep your elbows beside your head, pointing up.</item>
+        <item>Extend your elbows to push the rope up and forward, squeezing your triceps at the top.</item>
+        <item>Let the rope travel slowly back behind your head. Don’t flare your elbows or arch your back.</item>
+    </string-array>
+
+    <string-array name="rope_triceps_pushdown_steps">
+        <item>Set the pulley at the top with a rope. Stand close and lean slightly forward.</item>
+        <item>Lock your elbows by your ribs and keep them still for the whole set.</item>
+        <item>Push the rope down by straightening your elbows, spread the ends slightly at the bottom, and squeeze for a second.</item>
+        <item>Return with control until your forearms are about parallel to the floor. Don’t push with your shoulders or rock.</item>
+    </string-array>
+
+    <string-array name="overhead_db_extension_steps">
+        <item>Sit or stand and lift one dumbbell overhead with both hands.</item>
+        <item>Brace your abs and don’t overarch your lower back. Keep your elbows close to your ears.</item>
+        <item>Bend your elbows to lower the dumbbell behind your head with control.</item>
+        <item>Straighten your elbows to press it back up and squeeze at the top. Don’t flare your elbows.</item>
+    </string-array>
+
+    <string-array name="skull_crusher_steps">
+        <item>Lie on a flat bench holding the EZ bar over your chest with straight arms.</item>
+        <item>Tilt your upper arms slightly back toward your head and keep them fixed there.</item>
+        <item>Bend your elbows to lower the bar with control behind your forehead, toward the top of your head.</item>
+        <item>Straighten your elbows to press the bar up. Don’t flare your elbows or let the bar drop.</item>
+    </string-array>
+
+    <string-array name="close_grip_bench_press_steps">
+        <item>Lie on the bench and squeeze your shoulder blades back and down. Grip the bar at shoulder width or slightly narrower.</item>
+        <item>Unrack the bar and keep your wrists straight.</item>
+        <item>Lower the bar to your lower chest, keeping your elbows close to your body.</item>
+        <item>Press up with your triceps. A very narrow grip strains the wrists; don’t flare your elbows or lower toward your neck.</item>
+    </string-array>
+
     <string-array name="hack_squat_steps">
         <item>Keep your back and shoulders against the pads. Place your feet shoulder-width apart on the platform.</item>
         <item>Brace your core, release the safety catch, and let your knees track in the same direction as your toes.</item>
         <item>Lower with control, keeping your heels on the platform and your lower back against the pad.</item>
         <item>Push through your whole foot to rise. Avoid snapping your knees into lockout, then reengage the safety catch.</item>
+    </string-array>
+
+    <string-array name="leg_press_steps">
+        <item>Keep your back and hips flat against the pad. Place your feet shoulder-width apart on the platform.</item>
+        <item>Brace your abs, release the safety, and let your knees track in line with your toes.</item>
+        <item>Lower the platform slowly as deep as you can without your lower back or hips lifting off the pad.</item>
+        <item>Push through your heels to raise it. Don’t snap your knees into lockout, and reengage the safety at the end.</item>
+    </string-array>
+
+    <string-array name="back_squat_steps">
+        <item>Rest the bar on your upper back over your traps. Feet shoulder-width apart, toes turned slightly out.</item>
+        <item>Take a big breath, brace your abs, and keep your chest open. Keep your lower back neutral.</item>
+        <item>Bend your hips and knees together to squat down, knees tracking over your toes without caving in.</item>
+        <item>Drive through your whole foot to stand. Use a rack with safety pins for heavy sets.</item>
+    </string-array>
+
+    <string-array name="goblet_squat_steps">
+        <item>Hold a dumbbell or kettlebell with both hands in front of your chest. Stand with feet shoulder-width apart.</item>
+        <item>Keep your chest up with your elbows pointing down.</item>
+        <item>Sit your hips back and down into a squat, pushing your knees slightly out.</item>
+        <item>Drive through your heels to stand. Don’t let your lower back round at the bottom.</item>
+    </string-array>
+
+    <string-array name="bulgarian_split_squat_steps">
+        <item>Stand in front of a bench and rest the top of your rear foot on it. Place your front foot far enough forward.</item>
+        <item>Hold dumbbells at your sides with your torso upright or leaning slightly forward. Keep your hips level.</item>
+        <item>Lower your back knee toward the floor, sinking into your front leg without letting the front knee cave in.</item>
+        <item>Push through your whole front foot to rise. Switch legs after finishing your reps.</item>
+    </string-array>
+
+    <string-array name="walking_lunge_steps">
+        <item>Hold dumbbells at your sides, stand tall, and brace your abs.</item>
+        <item>Take a controlled step forward, keeping your torso upright.</item>
+        <item>Lower until your front knee bends to about 90 degrees and your back knee nears the floor without hitting it.</item>
+        <item>Push off your front foot and step through with the other leg. Keep your knee in line with your toes.</item>
+    </string-array>
+
+    <string-array name="romanian_deadlift_steps">
+        <item>Hold the bar at hip height with a shoulder-width grip. Bend your knees slightly and keep that angle.</item>
+        <item>Keep your lower back neutral and brace your abs. Keep the bar close to your legs for the whole set.</item>
+        <item>Push your hips back to slide the bar down your legs; stop when you feel a strong stretch in your hamstrings.</item>
+        <item>Drive your hips forward to stand up. Don’t round your back or turn it into a squat.</item>
+    </string-array>
+
+    <string-array name="deadlift_steps">
+        <item>Stand with feet hip-width apart and the bar over your mid-foot. Grip just outside your knees.</item>
+        <item>Drop your hips, open your chest, and set a neutral back. Keep the bar close to your shins; breathe in and brace.</item>
+        <item>Push the floor away, opening hips and knees together; don’t let your hips rise first, and keep the bar close.</item>
+        <item>Squeeze your glutes at the top without leaning back. Lower along the same path; reduce the weight if your back rounds.</item>
+    </string-array>
+
+    <string-array name="hip_thrust_steps">
+        <item>Rest the bottom of your shoulder blades on a bench. Place the padded bar in the crease of your hips.</item>
+        <item>Plant your feet hip-width apart, positioned so your shins are vertical at the top.</item>
+        <item>Drive through your heels to lift your hips until your body forms a straight line, then squeeze your glutes for a second.</item>
+        <item>Lower your hips with control. Don’t overarch at the top; keep your chin slightly tucked.</item>
+    </string-array>
+
+    <string-array name="leg_extension_steps">
+        <item>Adjust the back pad so your knee lines up with the machine’s pivot. Place the lower pad just above your ankles.</item>
+        <item>Hold the handles and keep your hips planted on the seat.</item>
+        <item>Straighten your knees to lift the weight and squeeze your quads for a second at the top without snapping into lockout.</item>
+        <item>Lower slowly. Don’t lift your hips off the seat to gain momentum.</item>
+    </string-array>
+
+    <string-array name="seated_leg_curl_steps">
+        <item>Adjust the back pad so your knee lines up with the pivot. Lower the thigh pad to sit just above your knees.</item>
+        <item>Place the lower pad behind your ankles and hold the handles.</item>
+        <item>Bend your knees to pull the pad down and back, squeezing your hamstrings at the end.</item>
+        <item>Return slowly without letting the weight drop, and keep your hips on the seat.</item>
+    </string-array>
+
+    <string-array name="lying_leg_curl_steps">
+        <item>Lie face down on the machine with your knees just past the bench edge and the pad behind your ankles.</item>
+        <item>Press your hips into the pad and hold the handles.</item>
+        <item>Bend your knees to curl the pad toward your glutes and squeeze at the top.</item>
+        <item>Lower the pad slowly. Keep your hips down and make the lowering slower than the lift.</item>
+    </string-array>
+
+    <string-array name="hip_adduction_steps">
+        <item>Set the machine’s starting width to a comfortable stretch. Sit with the pads on the inside of your knees.</item>
+        <item>Lean back, hold the handles, and keep your torso upright.</item>
+        <item>Squeeze your legs together and hold briefly at the end.</item>
+        <item>Let your legs open slowly. Don’t let the stack slam or lean forward.</item>
+    </string-array>
+
+    <string-array name="hip_abduction_steps">
+        <item>Sit with the pads on the outside of your knees. Lean back against the pad.</item>
+        <item>Hold the handles and keep your hips planted on the seat.</item>
+        <item>Push your legs outward and squeeze the side of your glutes briefly at the end.</item>
+        <item>Bring your legs back in with control. Don’t rock your torso to push.</item>
+    </string-array>
+
+    <string-array name="standing_calf_raise_steps">
+        <item>Set your shoulders under the pads. Place the balls of your feet on the step with your heels free.</item>
+        <item>Keep a slight bend in your knees without locking them.</item>
+        <item>Lower your heels slowly below the step and hold the stretch for a second at the bottom.</item>
+        <item>Rise as high as you can onto your toes and squeeze at the top. Don’t bounce through the reps.</item>
+    </string-array>
+
+    <string-array name="seated_calf_raise_steps">
+        <item>Sit on the machine with your knees under the pad and the balls of your feet on the step.</item>
+        <item>Keep your knees bent; this position emphasizes the deeper calf muscle.</item>
+        <item>Lower your heels slowly and pause briefly in the stretch at the bottom.</item>
+        <item>Rise onto your toes and squeeze at the top. Use a full range and a controlled tempo.</item>
+    </string-array>
+
+    <string-array name="cable_crunch_steps">
+        <item>Set the pulley at the top with a rope. Kneel facing the machine and hold the rope beside your head.</item>
+        <item>Keep your hips fixed over your heels; your hip angle shouldn’t change during the set.</item>
+        <item>Crunch your ribs toward your pelvis by contracting your abs, bringing your elbows toward your thighs.</item>
+        <item>Uncurl with control. Don’t hinge at the hips or pull with your arms.</item>
+    </string-array>
+
+    <string-array name="reverse_crunch_steps">
+        <item>Lie on your back with your hands at your sides or holding a support behind your head. Bend your knees to 90 degrees.</item>
+        <item>Keep your lower back close to the floor and brace your abs.</item>
+        <item>Use your abs to curl your hips slightly off the floor, bringing your knees toward your chest.</item>
+        <item>Lower your hips slowly. Don’t swing your legs for momentum.</item>
+    </string-array>
+
+    <string-array name="hanging_knee_raise_steps">
+        <item>Grip the bar at shoulder width and hang fully. Pull your shoulders slightly down to set them.</item>
+        <item>Stop any swinging and brace your abs.</item>
+        <item>Curl your pelvis slightly as you bring your knees toward your chest.</item>
+        <item>Lower your legs with control. Don’t swing for momentum; use arm straps if your grip gives out first.</item>
+    </string-array>
+
+    <string-array name="ab_wheel_steps">
+        <item>Kneel and hold the wheel with both hands under your shoulders.</item>
+        <item>Brace your abs and glutes, keeping your lower back slightly rounded and still.</item>
+        <item>Roll the wheel forward only as far as you can control without your lower back sagging.</item>
+        <item>Pull back to the start with your abs. Shorten the range if your back starts to sag.</item>
+    </string-array>
+
+    <string-array name="pallof_press_steps">
+        <item>Set the pulley at chest height. Stand side-on to the cable holding the handle at your chest with both hands.</item>
+        <item>Step away from the stack, set your feet shoulder-width apart, and brace your abs.</item>
+        <item>Press the handle straight out and hold for 1–2 seconds, resisting the pull that wants to rotate you.</item>
+        <item>Bring the handle slowly back to your chest. Keep your hips and shoulders square, and train both sides.</item>
+    </string-array>
+
+    <string-array name="side_plank_steps">
+        <item>Lie on your side with your elbow directly under your shoulder and your feet stacked or staggered.</item>
+        <item>Lift your hips to form a straight line from head to feet.</item>
+        <item>Brace your abs and glutes; don’t let your hips sag or drift back.</item>
+        <item>Breathe and hold for the target time, then switch sides. Rest your bottom knee on the floor to make it easier.</item>
     </string-array>
 </resources>
